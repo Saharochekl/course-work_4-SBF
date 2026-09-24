@@ -1,1 +1,1 @@
-"""Small offline checks; scientific notebook cells are never executed here."""
+"""Small offline tests for the released FITS processing pipeline."""

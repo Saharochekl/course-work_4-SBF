@@ -1,144 +1,126 @@
 # JWST surface-brightness fluctuations — GO-3055
 
-SBF measurements in NIRCam F150W and F090W for 14 galaxies, TRGB calibration,
-distance comparisons and publication figures. [Russian version](Readme_RUS.md).
+F150W and F090W measurements for 14 nearby galaxies, with manuscripts and frozen
+analysis products. [Russian version](Readme_RUS.md).
 
-## Layout
+## Release layout
 
 ```text
 code/
-  download.py                 image and OPD download/check entry point
-  process.py                  F150W/F090W processing entry point
-  sbf-2.ipynb                 shared image-processing template; interactive inspection
-  sbf-2-graph.ipynb            F150W analysis and figures
-  sbf-f090w-graph.ipynb        F090W analysis and figures
-  sbf/                       production modules and product validator
-  figures/                   figure, table and notebook builders
-  config/                    exact target/product manifests
-  reference/                 curated literature inputs
-  tests/                     small offline/synthetic tests
-runs/
-  F150W/
-    source/                  galaxy models, masks, PSFs and source measurements
-    spectra/                 adopted normalized-residual measurements and cache
-    analysis/                calibration tables and plotting inputs
-  F090W/                     source, spectra, final products and analysis
-data/                        downloaded images, OPDs and reference data
-docs/                        concise Russian/English module documentation
-texts/paper_work/materials/   article figures and their source manifest
-.cache/                      regenerable runtime/font caches
-trash/                      optional temporary quarantine; local only
+  jwst_gal_download.py    download/check images and optional WSS wavefront files
+  jwst_sbf.py             process FITS directly, without executing notebooks
+  sbf/                   ordinary Python processing modules
+  tests/                 small offline and synthetic tests
+  requirements.txt       tested direct package versions
+  legacy/                previous processor, notebooks, analysis and plotting
+data/                    manifests, metadata, images and PSF reference data
+materials/baseline/      frozen manuscript tables and selected validation products
+texts/                   manuscripts and their publication figures
+Readme.md
+Readme_RUS.md
 ```
 
-There are two command-line entry scripts and three working notebooks: one shared
-processing template and a separate analysis notebook for each band. Helpers are
-regular Python packages, not filesystem aliases. Local notes, environments,
-legacy experiments and large generated data are excluded from Git.
-Historical experiments have been removed from the working tree. Production
-does not import them or require aliases to them.
+Processing creates `runs/release/`; generated runs are ignored by Git.
+Existing local `runs/F150W` and `runs/F090W` are untouched. No filesystem aliases
+are used. The processor needs only code, prepared data and its environment,
+not legacy, manuscripts or old runs.
 
 ## Run
 
-All commands below run **from `code/`**, with the environment already activated.
-`py` denotes Python; use `python3` if that command is not configured locally.
-The processing code targets POSIX systems; the checked environment is macOS,
-Python 3.13.
+All commands run **from `code/`**, with the environment already activated.
+`py` denotes its Python interpreter. Tested: Python 3.13 on macOS; the
+run-directory lock requires POSIX.
 
 ```bash
-py -m pip install -r ../requirements.txt
-py -m sbf.check_project_layout
+py -m pip install -r requirements.txt
+py jwst_gal_download.py --check --opd
+py jwst_gal_download.py --opd
 ```
 
-### 1. Prepare inputs
+The first downloader command is read-only and offline; the second downloads
+missing images and time-matched WSS OPDs. Without `--opd`, only images are
+handled. Inputs are listed in `data/config/targets_go3055_manifest.csv`.
+Interrupted transfers use validated HTTP ranges and `.part` files. Completed
+FITS must have a matching identity and full FITS extent. A structurally valid
+file may differ from the recorded size by up to 1%, with a warning; actual
+HTTP transfer lengths remain strictly checked.
+
+Install the **STPSF reference library separately** in `data/stpsf-data/`, or
+use `STPSF_PATH` / `--stpsf-dir` for an existing installation. Neither pip nor
+the OPD download installs this library. Processing performs no archive downloads
+and starts from calibrated i2d mosaics, not detector-level exposures.
 
 ```bash
-py download.py images --program 3055
-py download.py images --program 3055 --download
-py download.py opd --program 3055 --download
+py jwst_sbf.py --dry-run
+py jwst_sbf.py
+py jwst_sbf.py --galaxies "NGC 4636"
+py jwst_sbf.py --galaxies "NGC 4636" --filters F090W --force-spectra
 ```
 
-Without `--download`, the downloader only checks local files. Product names are
-in `config/targets_go3055_manifest.csv`. The optional GO-7763 manifest is not part
-of the current article sample. STPSF reference data are needed separately: set
-`STPSF_PATH` or install them in `../data/stpsf-data/`. OPDs are not a substitute
-for those reference data. Processing starts from calibrated i2d images; this
-repository does not recalibrate detector-level exposures.
+By default, each galaxy is processed in F150W then F090W. F150W preparation
+also measures the matched F090W−F150W colour and supplies the centre for F090W.
+The same annular colours are combined with each band's own SBF weights.
+An F090W-only restart requires the completed F150W preparation in the same run.
+`--force-spectra` reuses source preparation; `--force-source` rebuilds preparation
+and spectra. `--data-dir` and `--output-dir` select alternative locations.
+A dry run checks selected input availability, not numerical correctness;
+the downloader's `--check` validates FITS structure.
 
-### 2. Process
+## Products and restarts
+
+Within `runs/release/NGC_.../F150W/` or `F090W/`:
+
+- `source/`: model, raw residual, exclusion mask, PSFs, catalogue, sky diagnostics
+  and manifest; F150W also contains matched annular colours.
+- `spectra/`: normalized/winsorized residual, exact centred FFT inputs for both
+  annuli, power spectra, per-PSF fits and apparent-magnitude error tables.
+- `inputs.json`: readable input locations, sizes and modification times.
+
+The run root contains `progress.csv`, `measurements.csv` and, upon failures,
+`errors.txt`. Console progress includes dates and times. Repeat the same command
+after interruption: completed stages are reused, incomplete preparation is
+rebuilt. Changed inputs require an explicit rebuild or a new output directory.
+E(k) caches compare actual masks, PSFs and settings, without hash-named markers.
+Historical per-galaxy exports formerly under data are in legacy/data_exports.
+
+The processor measures **apparent SBF magnitudes**, not new calibrated distances.
+Calibration and publication plotting are archived in `legacy/`; manuscript
+results are frozen in `materials/baseline/`. A new run never silently replaces
+the article's measurements.
+
+## Processing modules
+
+| Module | Responsibility |
+|---|---|
+| `download.py` | Manifest, validated HTTP transfer, WSS |
+| `pipeline.py` | CLI, jobs, progress and restart |
+| `reduction.py` | Explicit preparation stages and source manifest |
+| `image_background.py` | FITS validity, centre, scalar sky |
+| `image_model.py` | Sersic seed, isophotes, F090W model checks |
+| `image_sources.py` | Source masks, catalogue, unresolved-source power |
+| `image_psf.py` | Local time-matched STPSF ensemble |
+| `image_color.py` | WCS/PSF-matched annular colour |
+| `spectra.py`, `spectrum_math.py` | Normalization, FFT, fits, error propagation |
+
+The retained recipe uses 8.2–16.4 and 16.4–32.8 arcsec annuli, global
+3.5-sigma winsorization **after** division by the square root of the model,
+129-pixel PSFs, 64 expectation realizations and a primary fit interval of
+0.04–0.25 cycles/pixel. Numerical constants have explanatory comments.
+The spectral model is `P0 E(k) + P1`; unresolved-source power is subtracted
+before conversion to an AB fluctuation magnitude. Annular half-differences
+are diagnostics, not an extra random-error term.
+
+This architecture refactor does not remove known PSF, sky and correlated-noise
+limitations or establish a new calibration. Common calibration errors and TRGB
+distances belong to subsequent analysis, not apparent image-measurement errors.
+
+## Tests
 
 ```bash
-py process.py --dry-run
-py process.py --filter F150W
-py process.py --filter F090W
+py -m unittest discover -s tests -p 'test_release_*.py' -v
 ```
 
-The first command only prints the planned commands. The next two are long
-scientific runs; valid completed products and caches are reused. Run F150W before
-a first F090W campaign because F090W uses its source products. To run both in that
-order, use `py process.py`.
-
-For an explicit F150W stage use `--stage source` or `--stage spectra`.
-For a target subset use `--galaxies "NGC 4636"`.
-F090W uses `--stage all` and resumes its individual stages from cache.
-Advanced worker options remain available through `py -m sbf.run_sbf_f090w --help`
-and the other modules in `sbf/`.
-
-Validate saved inputs and products without remeasuring galaxies:
-
-```bash
-py -m sbf.check_project_layout --with-products
-```
-
-### 3. Analyze or redraw figures
-
-Open `sbf-2-graph.ipynb` for F150W or `sbf-f090w-graph.ipynb` for F090W.
-Their cells run top to bottom and display figures inline. Changing labels,
-colors or backgrounds does not require refitting images.
-
-Publication builders operate on the existing analysis products:
-
-```bash
-py -m figures.build_go3055_article_figures
-py -m figures.publish_article_assets --check
-```
-
-See [analysis documentation](docs/analysis.rst) for the remaining builders and
-their inputs. `figures.build_sbf_f090w_graph_notebook` **regenerates the notebook**:
-do not run it over manual notebook edits you want to preserve.
-
-## Documentation and checks
-
-- [Measurement stages and parameter rationale](docs/measurement.rst)
-- [Image-processing notebook parameters](docs/notebook_parameters.rst)
-- [Downloads, resume and resources](docs/infrastructure.rst)
-- [Analysis and figures](docs/analysis.rst)
-- [Paths, repository layout and cleanup](docs/repository.rst)
-
-```bash
-py -m unittest discover -s tests -t .
-```
-
-Tests use small fixtures and do not execute scientific notebook cells. Downloader
-tests need a local HTTP server. Syntax, metadata and unit checks are not a
-substitute for numerical validation of a new scientific run.
-
-## Reproducibility and local data
-
-The source release consists of the active scripts/notebooks, their packages,
-tests, manifests, literature inputs, documentation and publication assets.
-Personal Markdown is excluded except these two READMEs. Downloaded FITS, caches
-and local experiments are not release source code. Ignored does **not** mean
-safe to delete: models, masks, normalized residuals, PSFs, tables and background
-logs are still required for some figures or for resuming processing.
-
-The owner has deleted the audited redundant exports, superseded caches and
-historical-code quarantine. Previously tracked files remain in Git history;
-Git cannot restore deleted ignored data. `trash/` is only an optional temporary
-quarantine for future findings, not an existing backup. Current scientific
-tables and accepted processing inputs remain in `runs/` and `data/`.
-
-This is not a promise of bit-identical output on any machine. A fresh run also
-needs the exact i2d/OPD inputs, STPSF reference files and compatible dependencies.
-`requirements.txt` pins direct dependencies, not every transitive package or
-external dataset. Stored notebook outputs belong to earlier runs, not to an
-automatic rerun of the current checkout.
+Tests cover offline downloads, image-stage helpers, interrupted-run behaviour,
+and an artificial signal saved to FITS and recovered through the FFT stage.
+They do not replace a fresh 14-galaxy numerical regression or a full STPSF run.
+Original manuscript products are preserved for that comparison.

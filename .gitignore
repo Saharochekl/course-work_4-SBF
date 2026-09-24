@@ -89,6 +89,7 @@ REVIEW_FINDINGS.md
 /requirements.txt
 /materials/baseline/**/build/
 /code/.pytest_cache/
+/data/NGC */
 
 # Root notes and local tooling are not part of the public release.
 /*.md

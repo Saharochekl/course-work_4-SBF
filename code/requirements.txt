@@ -1,0 +1,11 @@
+# Direct runtime packages from the working Python 3.13 environment.
+# RU: фиксируем версии API подготовки изображений, фитирования и FFT.
+# EN: tested direct versions, not a full transitive or reference-data lock.
+numpy==2.3.5
+scipy==1.16.3
+pandas==2.3.3
+astropy==7.2.0
+photutils==2.3.0
+scikit-image==0.26.0
+matplotlib==3.10.8
+stpsf==2.1.0

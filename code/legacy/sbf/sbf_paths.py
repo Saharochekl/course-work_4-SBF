@@ -14,9 +14,9 @@ from pathlib import Path
 
 
 # RU: корень от файла, а не cwd; EN: relocation must not depend on the shell's cwd.
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 # RU: публичные команды и notebook. EN: package depth must not move entry points.
-CODE_DIR = PROJECT_ROOT / "code"
+CODE_DIR = PROJECT_ROOT / "code" / "legacy"
 # RU: единственный старый формат путей в сохранённых продуктах.
 # EN: recognize the original checkout name, not arbitrary external directories.
 _LEGACY_ROOT = "course_work-SBF"
