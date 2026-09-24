@@ -20,6 +20,9 @@ __pycache__/
 runs/**/cache/
 runs/.runtime_cache/
 .codebase-memory/
+astro_env/
+
+.cbmignore
 
 AGENTS.md
 CLEANUP_CANDIDATES.md
@@ -79,3 +82,15 @@ REVIEW_FINDINGS.md
 /.cache/
 # Keep the same F090W exclusion after the directory move.
 /runs/F090W/
+
+# Release: runtime products remain local; frozen article tables are in materials/.
+/runs/
+/docs/
+/requirements.txt
+/materials/baseline/**/build/
+/code/.pytest_cache/
+
+# Root notes and local tooling are not part of the public release.
+/*.md
+!/Readme.md
+!/Readme_RUS.md
