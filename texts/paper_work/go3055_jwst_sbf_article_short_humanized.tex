@@ -28,12 +28,15 @@
 \usepackage{capt-of}
 \hypersetup{
   hidelinks,
-  pdftitle={JWST/NIRCam F090W and F150W Surface Brightness Fluctuation Distances},
+  pdftitle={Surface brightness fluctuation distances in F090W and F150W},
   pdfauthor={I. A. Bukanov}
 }
 
 \newcommand{\mbar}{\overline{m}}
 \newcommand{\Mbar}{\overline{M}}
+\defcitealias{Jensen2025}{J25}
+\defcitealias{Chazov2026}{C26}
+\defcitealias{Jensen2015}{J15}
 % Fit wide tables downwards only; never enlarge their native PASA font.
 \newsavebox{\papertablebox}
 \newcommand{\papertable}[2]{%
@@ -47,8 +50,8 @@
     \includegraphics[width=#2]{#1}%
   }{%
     \fbox{\parbox[c][42mm][c]{0.90\linewidth}{\centering
-      Figure not generated.\\
-      Run the corresponding analysis-notebook cell.\\[1mm]
+      Generate this figure with the corresponding\\
+      analysis-notebook cell.\\[1mm]
       \footnotesize\nolinkurl{#1}}}%
   }%
 }
@@ -60,8 +63,8 @@
 \jnlDoiYr{Draft}
 \renewcommand{\doitext}{}
 \articletitt{Research Paper}
-\title{JWST/NIRCam F090W and F150W Surface Brightness Fluctuation Distances
-from GO-3055: TRGB-Anchored Calibrations and Internal Accuracy Tests}
+\title{Surface brightness fluctuation distances in F090W and F150W:
+calibration with the tip of the red giant branch and internal accuracy tests}
 \author{\gn{I. A.} \sn{Bukanov}$^1$}
 \affil{$^1$Lomonosov Moscow State University, Faculty of Space Research, Moscow, Russia}
 % Submission metadata remain for the authors to confirm, not for the renderer
@@ -71,25 +74,28 @@ from GO-3055: TRGB-Anchored Calibrations and Internal Accuracy Tests}
 \citeauth{Bukanov, I. A. Draft manuscript; author list to be agreed.}
 
 \begin{abstract}
-We measure surface brightness fluctuations (SBF) in JWST/NIRCam F090W and
-F150W images of 14 early-type galaxies from GO-3055, using a common
-measurement procedure and individual tip of the red giant branch (TRGB)
-distances. All galaxies enter the primary calibration. F150W does not
-require a colour correction in this sample; the adopted constant absolute
-magnitude is $-3.208\pm0.024_{\rm stat}\pm0.051_{\rm common}$ mag, with
-intrinsic scatter 0.081 mag. Adding a linear colour term worsens the
+We measure surface brightness fluctuations (SBF) in 14 early-type galaxies
+observed with the James Webb Space Telescope (JWST) Near Infrared Camera
+(NIRCam) in General Observer (GO) programme 3055. The F090W and F150W
+images are processed with the same method, and their SBF magnitudes are
+calibrated using individual tip of the red giant branch (TRGB) distances
+for all 14 galaxies. The adopted F150W absolute magnitude is
+$-3.208\pm0.024_{\rm stat}\pm0.051_{\rm common}$ mag, with an intrinsic
+scatter of 0.081 mag. Adding a linear colour term increases the
 leave-one-out (LOO) root-mean-square (RMS) distance-modulus residual
-from 0.0925 to 0.0981 mag.
-In F090W, the relation
-$\Mbar_{090,0}=-1.9617+1.8890[(F090W-F150W)_0-0.5703]$ mag reduces
-the LOO RMS from 0.0992 to 0.0684 mag and has intrinsic scatter 0.0489 mag.
-The median full absolute distance uncertainties are 0.0984 and 0.0752 mag
-for F150W and F090W, respectively, including the common 0.047-mag TRGB scale.
-We separate image-measurement, population, calibration and common-scale
-uncertainties, and compare distances with HST F110W and F160W results using
-a consistent error convention. These are internal cross-validations, not
-independent external accuracy tests. Correlated image noise, empirical
-PSF normalisation and population-dependent systematics remain limitations.
+from 0.092 to 0.098 mag. The F090W calibration is
+$\Mbar_{090,0}=-1.962+1.89[(F090W-F150W)_0-0.570]$ mag, which reduces
+the LOO RMS from 0.099 to 0.068 mag and gives an intrinsic scatter of
+0.049 mag. The median full absolute distance uncertainties are 0.098
+and 0.075 mag for F150W and F090W, respectively, including the common
+0.047-mag TRGB scale. The error budget accounts separately for
+image-measurement errors, residual scatter and calibration uncertainty;
+covariance terms describe errors shared by the measurements. Comparisons
+with Hubble Space Telescope (HST) F110W and F160W distances include an
+approximate calibration-scatter allowance for F160W. The cross-validation
+measures internal accuracy on this sample. External accuracy requires
+further tests of correlated image noise, point-spread function (PSF)
+normalisation and population-dependent systematics.
 \end{abstract}
 \begin{keywords}
 Galaxy distances -- Elliptical galaxies -- Infrared photometry
@@ -98,195 +104,362 @@ Galaxy distances -- Elliptical galaxies -- Infrared photometry
 
 \section{Introduction}
 
-Surface brightness fluctuations measure the variance of unresolved stellar
-light per unit mean flux \citep{TonrySchneider1988}. Their apparent amplitude
-decreases with distance, while their absolute magnitude depends on the
-stellar luminosity function. Near-infrared SBF benefits from luminous evolved
-stars but can require a stellar-population correction
-\citep{Jensen2003,Jensen2015,Jensen2021}. Colour is a potential predictor of
-this correction, not an ingredient of the image-based SBF measurement.
+Galaxy distances set the scale for luminosities, physical sizes and the
+local expansion rate. Cepheids provide distances through their
+period--luminosity relation. The TRGB provides a luminosity reference at
+the onset of helium burning in low-mass red giants. Geometric distances,
+including the water-maser distance to NGC 4258, anchor these stellar
+indicators \citep{Reid2019,Anand2024}. SBF extends distance measurements to
+the unresolved stellar populations of early-type galaxies
+\citep{TonrySchneider1988}. Infrared SBF measurements with HST reach
+approximately 100 Mpc \citep{Jensen2021}.
 
-The TRGB--SBF project transfers geometrically anchored tip of the red giant
-branch (TRGB) distances to SBF. \citet[Paper III]{Jensen2025} recalibrated
-Hubble Space Telescope (HST) F110W SBF using JWST TRGB distances and mean Virgo/Fornax
-anchors. \citet[Paper IV]{Chazov2026} subsequently provided individual
-JWST TRGB distances. We use these anchors to measure and calibrate SBF
-directly in both JWST F090W and F150W. Using the same method in both bands
-allows a controlled comparison of their colour response
-and internal distance precision.
+We measure SBF from the spatial variance of stellar light divided by its
+local mean flux. The apparent fluctuation flux decreases with distance.
+Its absolute value depends on the stellar luminosity function, with
+luminous evolved stars contributing strongly in the near infrared.
+Differences in stellar age and metallicity can therefore change the
+absolute SBF magnitude. Integrated colour can parameterise this population
+correction \citep{Jensen2003,Jensen2015,Jensen2021}.
 
-We compare constant and linear calibrations before choosing the distance
-estimator. The primary experiment retains all 14 galaxies, without manual
-outlier removal. Technical derivations, complete residual-image montages and
-extended sensitivity tests are in the accompanying
-\emph{Technical notes}, kept alongside this concise manuscript.
-Here we give the evidence needed to interpret the adopted distances.
+The TRGB--SBF project aims to connect the fluctuation distance scale to
+geometrically anchored TRGB distances. The HST F110W calibration of
+\citet{Jensen2025}, hereafter \citetalias{Jensen2025}, uses JWST TRGB
+measurements and mean distance anchors for Virgo and Fornax. Individual
+JWST TRGB distances for this programme are available from
+\citet{Chazov2026}, hereafter \citetalias{Chazov2026}. Together these
+measurements provide a reference for calibrating SBF directly in the
+JWST F090W and F150W filters.
+
+We analyse the 14 early-type galaxies listed in
+Tables~\ref{tab:f150-measurements} and \ref{tab:f090-measurements}, using
+the same image-measurement procedure in both filters. Constant and linear
+relations between absolute SBF magnitude and colour are compared to choose
+a distance estimator for each band. Predictive accuracy is assessed by
+leaving each galaxy out of the calibration in turn. The following sections
+describe the measurement method, error calculation, calibrations and
+adopted distances. Technical derivations, complete residual-image mosaics
+and extended sensitivity tests are collected in the accompanying
+\emph{Technical notes}.
 
 \section{Data and common measurement method}
 \label{sec:method}
 
+We prepare the two sets of images with the same sequence of sky subtraction,
+galaxy modelling and source masking. The residual power on PSF scales is
+then measured and converted to an apparent SBF magnitude. This common
+procedure gives both filters the same measurement geometry for the
+subsequent colour-calibration test.
+
 \subsection{Images, distance anchors and residuals}
 
-The input data are public GO-3055 James Webb Space Telescope (JWST)
-Near Infrared Camera (NIRCam) i2d mosaics in MJy~sr$^{-1}$,
-with native pixel scale approximately $0.03123$ arcsec. The sample comprises
-three Fornax galaxies, nine in the broad Virgo region and two other nearby
-group galaxies. The Virgo-region label does not imply strict cluster membership;
-in particular it includes NGC 4636 and foreground NGC 4697.
+We use the public resampled and drizzled two-dimensional image mosaics
+(\texttt{i2d}) from GO-3055. The images are stored in Flexible Image
+Transport System (FITS) format, in MJy~sr$^{-1}$, on a grid with pixel
+scale $0.03123$ arcsec. Galaxies are identified by their
+New General Catalogue (NGC) numbers. The sample contains three Fornax
+galaxies, nine in the broad Virgo region and two in other nearby groups.
+The Virgo-region label denotes a geographical grouping that includes
+NGC 4636 and foreground NGC 4697; membership in the Virgo cluster requires
+a separate assessment.
 
-We use the individual Paper IV thin-slice TRGB moduli throughout the primary
-analysis. We chose thin-slice distances before inspecting the present calibration
-residuals and retain Paper IV's preferred thick-slice distances as a
-sensitivity test. The SBF regions are circular annuli at
-$8.2$--$16.4$ and $16.4$--$32.8$ arcsec, following Paper III.
-The outer radius spans 1.65--3.17 kpc across the sample, so these are not
-matched physical apertures. The auxiliary elliptical-annulus test of Jensen
-et al. is not reproduced.
+We adopt the individual thin-slice TRGB distance moduli from
+\citetalias{Chazov2026} as our calibration reference. Their thin-slice
+method measures the TRGB in overlapping narrow colour selections that
+follow the curved red giant branch on the colour--magnitude diagram.
+The distance follows from the calibrated TRGB magnitude--colour relation.
+Their thick-slice method uses a single broader selection of the red giant
+branch. The thin-slice anchors were chosen before inspecting our calibration
+residuals; the thick-slice distances preferred by \citetalias{Chazov2026}
+provide a sensitivity test. Following \citetalias{Jensen2025}, the SBF
+measurements use circular annuli at $8.2$--$16.4$ and $16.4$--$32.8$ arcsec.
+The fixed angular geometry corresponds to outer physical radii of
+1.65--3.17 kpc across the sample. The auxiliary elliptical-annulus check
+of \citetalias{Jensen2025} remains for future work.
 
-In each band we subtract a scalar sky, fit a smooth isophotal galaxy model
-with free ellipticity and position angle, and mask invalid pixels and
-compact sources. Model intensities and geometry are interpolated between
-isophotes; filled detector gaps are never used for SBF. For sky-subtracted
-image $I_i$ and positive galaxy model $M_i$, define
+We subtract a constant sky level from each image and construct a smooth
+galaxy model from elliptical isophotes fitted with Photutils. Ellipticity
+and position angle vary with radius; interpolation between the measured
+isophotes gives the model surface brightness at each pixel. Compact
+sources, detector gaps and invalid pixels are masked. The usable field
+contains observed pixels with a defined, positive model value. For the
+sky-subtracted image $I_i$ and galaxy model $M_i$, the normalised residual is
 \begin{equation}
  Q_i=(I_i-M_i)/\sqrt{M_i}.
  \label{eq:normalisation}
 \end{equation}
-This removes the leading dependence of stellar variance on local galaxy
-light. We estimate a single median and scale with iterative clipped
-statistics over the complete catalogue-unmasked, finite, positive-model
-support, not separately in each annulus. Values of $Q_i$ beyond
-median $\pm3.5$ scale are replaced by the boundary values.
-This \emph{winsorisation} differs from pixel rejection and
-departs from Jensen's procedure.
+Dividing by $\sqrt{M_i}$ removes the leading dependence of stellar variance
+on local galaxy light.
 
-We save the full normalised, winsorised field before selecting annuli.
-For binary annular window $W_i$, the Fourier input is
+We limit extreme values in the normalised residual field using one pair
+of thresholds for the complete usable field. Iterative $3.5\sigma$ clipping,
+with up to five iterations, estimates the median of the pixel values $Q_i$
+and their standard deviation. Values in the original $Q_i$ field beyond
+the median plus or minus 3.5 times this standard deviation are replaced
+by the corresponding boundary value. This operation is called
+\emph{winsorisation}; the affected pixels retain their positions in the
+measurement mask. It is an additional step in our implementation of the
+measurement procedure in \citetalias{Jensen2025}.
+
+We select each of the two circular annuli from this normalised,
+winsorised field. The binary window $W_i$ equals one at usable pixels
+inside the selected annulus and zero elsewhere. The Fourier input is
 \begin{equation}
  R_i=W_i\left(Q_i^{\rm win}-\langle Q^{\rm win}\rangle_W\right).
  \label{eq:fft-input}
 \end{equation}
-The mean is removed within each usable ring; masked pixels are absent
-rather than measurements of zero flux. Complete F150W and F090W montages
-in the Technical notes show the actual measurement support, black masked
-regions and the three annular boundaries.
+Here $\langle Q^{\rm win}\rangle_W$ is the mean over the usable pixels
+of that ring. Subtracting it centres the residual field before the
+Fourier transform. The complete F150W and F090W image mosaics in the
+Technical notes show the usable pixels, with masked regions in black
+and the three annular boundaries overlaid.
 
 \subsection{Fourier amplitude and apparent SBF magnitude}
 
-The measured two-dimensional power spectrum is
+We measure the amplitude of PSF-shaped fluctuations in Fourier space,
+where the power spectrum describes their strength as a function of
+spatial frequency. Each annulus is extracted in a rectangular cutout
+enclosing its outer boundary, with 129 pixels of padding on each side,
+limited by the image edges. A fast Fourier transform (FFT) of the
+prepared residual field gives
 $P(\boldsymbol{k})=|\mathcal F[R]|^2/N_{\rm use}$, where $N_{\rm use}$
-is the number of usable annular pixels.
-We average it into 79 radial bins defined by 80 edges. Bin errors are
-standard errors of Fourier-mode power, counting each conjugate pair of a
-real image once. The window can still correlate distinct modes; this is not
-a complete spectral-covariance treatment.
+is the number of usable annular pixels. The power is averaged into
+79 radial bins defined by 80 edges. Bin errors are the standard errors
+of Fourier-mode power, with each conjugate pair of the real image counted
+once. Correlations introduced by the measurement window remain a source
+of uncertainty in this bin-error approximation.
 
-For each of five time- and detector-position-matched STPSF models
-\citep{Perrin2014}, the unit-flux point-spread function (PSF) is convolved with 64 independent
-unit white-noise fields. We then apply the same mask, annular mean subtraction
-and Fourier normalisation to obtain an expectation spectrum $E_j(k)$.
-The adopted PSF stamps are 129 pixels across. Gaussian simulation fields
-probe the second-order PSF/window response; they do not require a Gaussian
-one-point histogram of the observed residual image.
+We model the PSF with the Space Telescope PSF package (STPSF)
+\citep{Perrin2014}. Five models are matched to observation time and
+detector position, each 129 pixels wide and normalised to unit total flux.
+For each model, 64 synthetic fields are drawn with independent Gaussian
+pixel values of zero mean and unit variance. Convolution with the PSF
+introduces the spatial correlations expected from the telescope optics.
+The same mask, annular mean subtraction and Fourier normalisation used
+for the observations are then applied to each field. Their average power
+spectrum defines $E_j(k)$, the expected shape of a unit-amplitude
+fluctuation signal after these operations. This calculation concerns
+spatial variance and correlations. The observed pixel histogram also
+contains the effects of stellar populations, noise and residual galaxy
+structure, which can produce departures from a Gaussian distribution.
 
-For each PSF we fit
+We fit the power spectrum for each PSF with
 \begin{equation}
  P(k)=P_{0,j}E_j(k)+P_{1,j}
  \label{eq:power-model}
 \end{equation}
-by inverse-bin-variance weighted least squares (WLS). The fit interval is
-$0.04\leq k\leq0.25$ pixel$^{-1}$, with a lower bound of ten modes across
-the shorter crop axis. The coefficient covariance
-$(X^{\mathsf T}WX)^{-1}$ is multiplied by $\max(\chi^2_\nu,1)$.
-The adopted amplitudes are medians over the five PSFs; windows beginning
-at $k_{\min}=0.01$ and 0.03 test low-frequency sensitivity.
+using inverse-bin-variance weighted least squares (WLS). The fit covers
+$0.04\leq k\leq0.25$ pixel$^{-1}$, subject to
+$k\geq10/\min(N_x,N_y)$ for a cutout of $N_x$ by $N_y$ pixels.
+The coefficient covariance $(X^{\mathsf T}WX)^{-1}$ is multiplied by
+$\max(\chi^2_\nu,1)$, where $X$ is the design matrix, $W$ contains the
+inverse bin variances and $\chi^2_\nu$ is the reduced chi-squared statistic.
+The adopted amplitudes are medians over the five PSFs. Low-frequency
+sensitivity is tested with windows starting at $k_{\min}=0.01$ and 0.03.
 
-The fluctuation power is $P_{\rm SBF}=P_0-P_r$, where $P_r$ is the
-unresolved globular-cluster and background-galaxy contribution. It is
-estimated by flux-squared integration of a Gaussian globular-cluster
-luminosity function and a power-law background population below the source
-catalogue limit. The adopted globular-cluster width is 1.2 mag.
-Since Equation~\ref{eq:normalisation} has already normalised the variance
-by the mean galaxy light, $P_{\rm SBF}$ is a fluctuation flux: it must not
-be divided by the model a second time. For pixel solid angle
-$\Omega_{\rm pix}$,
+We subtract the contribution of unresolved globular clusters and
+background galaxies to obtain $P_{\rm SBF}=P_0-P_r$. The source-count model
+is a Gaussian globular-cluster luminosity function plus a power-law
+background population \citep{Jensen2015}:
+\begin{equation}
+ \begin{split}
+ n(m)={}&A_{\rm GC}\exp\left[-\frac{(m-m_0)^2}{2\sigma_{\rm GC}^2}\right]\\
+ &+A_{\rm bg}10^{\gamma(m-m_{\rm cut})}.
+ \end{split}
+ \label{eq:source-counts}
+\end{equation}
+Here $n(m)$ is the number per pixel per magnitude, and
+$\sigma_{\rm GC}=1.2$ mag. The amplitudes, turnover $m_0$ and slope
+$\gamma$ are fitted to 0.25-mag count bins with Poisson counting errors.
+The slope starts at 0.30 and is fitted over $0.1\leq\gamma\leq0.7$.
+A fixed-shape fallback uses $\gamma=0.30$ and the median source magnitude
+for $m_0$. The catalogue limit $m_{\rm cut}$ is the 0.95 quantile of
+magnitudes with signal-to-noise ratio at least 5 when that subset
+contains at least 20 sources; sparser catalogues use the 0.80 quantile
+of all source magnitudes. This quantile is a catalogue-depth proxy;
+artificial-source tests would establish the completeness function.
+A local luminosity function is fitted in each ring, with the full-field
+fit supplying the sparse-ring case. Integrating $n(m)f^2(m)$ from
+$m_{\rm cut}$ to $m_{\rm cut}+12$ and multiplying by
+$\langle M^{-1}\rangle$ over usable pixels gives $P_r$, where $f(m)$ is
+source flux in image units.
+
+We convert $P_{\rm SBF}$ directly to an AB magnitude. The normalisation
+in Equation~\ref{eq:normalisation} already expresses variance per unit
+mean galaxy light, so $P_{\rm SBF}$ has fluctuation-flux units.
+With the 3631-Jy reference flux density and pixel solid angle
+$\Omega_{\rm pix}$, the apparent magnitude is
 \begin{equation}
  \mbar_X=-2.5\log_{10}(P_0-P_r)
  -2.5\log_{10}\left(\frac{10^6\Omega_{\rm pix}}{3631}\right).
  \label{eq:mbar}
 \end{equation}
 
-The two annular magnitudes are combined with their saved normalised
-inverse-spectral-variance weights, not area weights. F090W is registered
-and PSF-matched to F150W for the matched-annulus colour measurement.
-Each band's combined colour uses that band's SBF weights; the two combined
-colours can therefore differ slightly. Annular magnitude and colour
-differences remain radial diagnostics, not random-error floors.
+We obtain the galaxy measurement as the weighted mean of its two annular
+magnitudes, $\mbar=\sum_r w_r\mbar_r$. The weights reflect the formal
+spectral-fit error, PSF variation and sensitivity to the fitted frequency
+range; their full definition is given in Section~\ref{sec:ring-errors}.
+For colour measurements, the F090W image is mapped onto the F150W grid
+through the sky coordinates and resampled by bilinear interpolation.
+A convolution kernel then matches its PSF to the F150W PSF.
+The colour of each annulus is calculated from summed fluxes on common
+usable pixels after a joint $3\sigma$ selection. The same annular colours
+are averaged with the F150W weights for the F150W calibration and with
+the F090W weights for the F090W calibration. This choice gives slightly
+different combined colours when the weights differ. Differences between
+annular magnitudes and colours describe radial behaviour.
 
 \subsection{Extinction and calibration}
 \label{sec:calibration-method}
 
-We use Paper IV's $A_{090}$ with $E(B-V)=A_{090}/1.4156$ and
-$A_{150}=0.6021E(B-V)$. Then
+We test the population correction through a relation $f_X(C_0)$ between
+absolute SBF magnitude and extinction-corrected colour. The calibration
+points are obtained by correcting the measured magnitudes and colours for
+foreground extinction and subtracting the TRGB distance modulus.
+With $A_{090}$ from \citetalias{Chazov2026}, the adopted coefficients are
+$E(B-V)=A_{090}/1.4156$ and $A_{150}=0.6021\cdot E(B-V)$.
+These values follow the Fitzpatrick extinction law with $R_V=3.1$,
+integrated over the relevant filter transmission curves
+\citep{Anand2024}. The corrected quantities are
 $\mbar_{X,0}=\mbar_{X,\rm obs}-A_X$ and
-$C_0=C_{\rm obs}-(A_{090}-A_{150})$.
-The absolute calibration points are
+$C_0=C_{\rm obs}-(A_{090}-A_{150})$, where $C$ denotes F090W minus F150W
+colour and the subscript 0 denotes the extinction correction.
+Each calibration point is then
 $\Mbar_{X,0}=\mbar_{X,0}-\mu_{\rm TRGB}$.
-Colour first enters at this stage, through a trial calibration $f_X(C_0)$;
-it never enters Equation~\ref{eq:power-model}.
+The image-based spectral fit is defined by Equation~\ref{eq:power-model}.
 
-Constant and linear relations are fitted by a Gaussian likelihood with a
-free non-negative intrinsic scatter $\sigma_{\rm int}$. For effective
-variance
+We fit constant and linear relations with a Gaussian likelihood and a free
+intrinsic scatter $\sigma_{\rm int}$ constrained to zero or positive values.
+This term describes the additional dispersion beyond the adopted
+measurement errors and can include population differences and residual
+measurement effects. Here $\sigma_{\rm int}$ is a standard deviation in
+mag; its contribution to the variance is $\sigma_{\rm int}^2$ in mag$^2$.
+For effective variance
 \begin{equation}
  V_i=\sigma^2_{\Mbar,i}+[f'(C_i)\sigma_{C,i}]^2
  -2f'(C_i)\operatorname{Cov}(C_i,\Mbar_i)+\sigma_{\rm int}^2,
  \label{eq:variance-fit}
 \end{equation}
-the objective contains both residual-squared/$V_i$ and $\ln V_i$.
-Model selection uses AICc and leave-one-galaxy-out (LOO) prediction.
-Each target is omitted before calibrating its distance.
-Quadratic, broken-line, logarithmic and exponential laws remain exploratory;
-closer visual agreement alone does not justify replacing the primary models.
+the minimised objective contains residual-squared/$V_i$ and $\ln V_i$.
+Model selection uses the small-sample-corrected Akaike information
+criterion (AICc), which balances fit quality against model complexity,
+together with LOO predictions. Quadratic, broken-line, logarithmic and
+exponential relations are assessed with the same criteria.
+
+\subsection{Leave-one-out distance validation}
+\label{sec:loo}
+
+We use leave-one-out cross-validation to assess how a calibration predicts
+the distance of a galaxy held out of its fit. For each filter and model
+family, one galaxy is set aside and the coefficients and intrinsic scatter
+are fitted to the other 13 galaxies. The held-out galaxy contributes its
+measured apparent SBF magnitude and colour to the prediction,
+\begin{align}
+ \widehat\mu_{X,i}^{\rm LOO}
+ &=\mbar_{X,0,i}-f_{X,-i}(C_{0,i}),\\
+ \Delta\mu_{X,i}
+ &=\widehat\mu_{X,i}^{\rm LOO}-\mu_{{\rm TRGB},i}.
+ \label{eq:loo-prediction}
+\end{align}
+The subscript $-i$ identifies the 13-galaxy calibration. The target's
+TRGB modulus enters only the subsequent comparison. Repeating this
+procedure for all 14 galaxies gives 14 predictions. Positive
+$\Delta\mu$ means a larger SBF distance than the TRGB distance;
+negative $\Delta\mu$ means a smaller SBF distance.
+
+We summarise these predictions by their mean residual
+$\langle\Delta\mu\rangle$ and
+$\mathrm{RMS}_{\rm LOO}=[14^{-1}\sum_i(\Delta\mu_i)^2]^{1/2}$.
+The RMS includes both the mean offset and the dispersion about it.
+The image measurements and masks remain fixed during this calibration
+test. Each training set also supplies the bootstrap calibration error
+described in Section~\ref{sec:errors}. The overlapping training sets
+and common TRGB zero point make the predictions correlated. LOO therefore
+measures internal predictive accuracy for the adopted model family and
+reduction; external accuracy requires a separate galaxy sample.
 
 \section{Common uncertainty model}
 \label{sec:errors}
 
-An apparent SBF measurement, an absolute calibration point and a predicted
-distance have different uncertainties. Shared scale terms are correlated
-between galaxies and are not independent regression weights.
+We calculate the contribution of each measurement error to the final
+distance uncertainty. The calculation follows the sequence from apparent
+SBF magnitude to absolute calibration and predicted distance.
+Individual errors determine the regression weights. Errors shared by
+measurements enter through their covariances, so the common zero-point
+uncertainty is tracked across the whole sample.
 
 \subsection{Image measurement and ring combination}
+\label{sec:ring-errors}
 
-Writing $h=2.5/\ln10$ and MAD for the median absolute deviation, the
-ring-level spectral error is
-\begin{equation}
- \sigma_{{\rm PS},r}=\max\left[
- \frac{h\,\sigma_{P_0,\rm WLS}}{P_0-P_r},
- 1.4826\,{\rm MAD}\{\mbar_r(k_{\min})\}\right].
- \label{eq:spectrum-error}
-\end{equation}
-The maximum combines two uncertainty estimates for the same amplitude
-without treating them as independent physical sources. This conservative
-choice is not Jensen's exact error prescription.
-Other ring-level contributions are
+We estimate the error of each annular SBF magnitude from the spectral
+fit, PSF choice, sky level and residual-source correction.
+The formal fit error is derived from the scaled WLS coefficient
+covariance in Section~\ref{sec:method}. Changing the lower frequency bound
+provides a second estimate of sensitivity to the fitted spectrum.
+With MAD denoting the median absolute deviation, the spectral terms are
 \begin{align}
- \sigma_{{\rm PSF},r}&=\frac{h\,1.4826\,{\rm MAD}\{P_{0,r,j}\}}{P_{0,r}-P_{r,r}},
- \\
- \sigma_{{\rm sky},r}&=\frac{h\,s_{\rm sky}}{\langle M\rangle_r},
- \qquad
- \sigma_{P_r,r}=\frac{h(0.25)P_{r,r}}{P_{0,r}-P_{r,r}}.
+ \sigma_{{\rm fit},r}&=\frac{2.5}{\ln10}
+ \frac{\sigma_{P_0,\rm WLS}}{P_0-P_r},\\
+ s_{k,r}&=1.4826\,{\rm MAD}\{\mbar_r(k_{\min})\},\\
+ \sigma_{{\rm PS},r}&=\max(\sigma_{{\rm fit},r},s_{k,r}).
+ \label{eq:spectrum-error}
 \end{align}
-PSF scatter is measured in power before propagation to magnitudes.
-Here $s_{\rm sky}$ is the scatter of independent sky estimates.
-The sky term describes first-order normalisation sensitivity, without a
-complete sky/model refit. The $0.25P_r$ allowance is assumed, not derived
-from artificial-source completeness tests.
+Here PS denotes the power-spectrum contribution. The factor $2.5/\ln10$
+comes from differentiating the magnitude
+definition. The factor 1.4826 converts the MAD to an estimate of the
+standard deviation for a Gaussian distribution; a vanishing MAD triggers use of the
+sample standard deviation of the window estimates.
+Both estimates describe the same fitted amplitude, so the larger sets
+our adopted spectral-error allowance. In the saved F150W measurements,
+the formal term sets this allowance in all 28 annuli. In F090W it sets
+the allowance in 26 annuli; the window term is larger in the outer annuli
+of NGC 3379 and NGC 4621. The maximum rule is an adopted conservative
+prescription whose statistical coverage requires simulation tests.
 
-For saved weights $w_r=\sigma_r^{-2}/\sum_s\sigma_s^{-2}$, independent
-spectral terms combine as $\sum_r w_r^2\sigma_{{\rm PS},r}^2$.
-Each PSF, sky and $P_r$ term is combined linearly across rings,
-$\sigma_j=\sum_r w_r\sigma_{j,r}$, because we treat its shift as coherent.
+We calculate the other annular contributions as
+\begin{align}
+ \sigma_{{\rm PSF},r}
+ &=\frac{2.5}{\ln10}
+ \frac{1.4826\,{\rm MAD}\{P_{0,r,j}\}}{P_{0,r}-P_{r,r}},\\
+ \sigma_{{\rm sky},r}
+ &=\frac{2.5}{\ln10}\frac{s_{\rm sky}}{\langle M\rangle_r},\\
+ \sigma_{P_r,r}
+ &=\frac{2.5}{\ln10}\frac{0.25P_{r,r}}{P_{0,r}-P_{r,r}}.
+\end{align}
+Changing the PSF changes the fitted fluctuation power $P_{0,r,j}$.
+Its scatter over the five PSFs is first measured in the same units as
+$P_0$, then converted to a magnitude error through the derivative above.
+The second subscript in $P_{r,r}$ identifies the annulus for the
+residual-source correction.
+
+We estimate sky uncertainty from three constant-background estimates:
+clipped corner pixels, a trial sky level fitted with a radial
+$r^{1/4}$ profile, and an iterative estimate from the outer residuals.
+The adopted sky is their median, and $s_{\rm sky}$ is their largest
+absolute deviation from that median, in MJy~sr$^{-1}$. The ratio
+$s_{\rm sky}/\langle M\rangle_r$ measures how strongly this background
+allowance changes the galaxy-light normalisation in a ring.
+A coupled sky and galaxy-model refit would also measure the response
+of the fitted model. The fraction $0.25$ assigned to $P_r$ is motivated
+by the additional residual-source allowance in \citet{Jensen2021}.
+Here it serves as an assumed uncertainty for the adopted correction.
+The tests in Section~\ref{sec:limitations} quantify sensitivity to its
+amplitude; artificial-source tests would provide an empirical
+completeness-based uncertainty.
+
+We retain the weights used to combine the saved annular measurements:
+\begin{align}
+ u_r&=\max\left[
+ \sqrt{\sigma_{{\rm fit},r}^2+\sigma_{{\rm PSF},r}^2},\,s_{k,r}\right],\\
+ w_r&=\frac{u_r^{-2}}{\sum_su_s^{-2}},
+ \qquad \mbar=\sum_rw_r\mbar_r.
+ \label{eq:ring-weights}
+\end{align}
+Here $r$ and $s$ run over the inner and outer annuli, and $u_r$ is the
+uncertainty used to set the relative weight of a ring. The combined
+spectral variance is $\sum_r w_r^2\sigma_{{\rm PS},r}^2$.
+A PSF, sky or $P_r$ shift is treated as coherent across the two rings,
+giving $\sigma_j=\sum_r w_r\sigma_{j,r}$ for each such component $j$.
 The internal image-measurement variance is
 \begin{equation}
  \sigma_{\mbar,\rm int}^2
@@ -294,16 +467,31 @@ The internal image-measurement variance is
   \sigma_{\rm sky}^2+\sigma_{P_r}^2.
  \label{eq:measurement-error}
 \end{equation}
-No annular half-difference is added to this quantity.
+The annular half-difference is retained as a radial diagnostic.
+Foreground extinction and common zero-point uncertainties enter at the
+calibration and distance stages below.
 
 \subsection{Calibration-point and distance errors}
 
-The adopted reddening uncertainty is
+We calculate calibration-point errors to set the weights of the measured
+absolute magnitudes, and predictive errors to describe distances inferred
+from the fitted relation. A measured point,
+$\Mbar_{X,0}=\mbar_{X,0}-\mu_{\rm TRGB}$, contains the image error, the
+individual anchor uncertainty and their covariance. A prediction from
+$f_X(C_0)$ depends on the fitted calibration and its scatter.
+
+We adopt the foreground-extinction uncertainty used in
+\citetalias{Chazov2026},
 $\sigma_{A_{090}}^2=(0.16A_{090})^2+0.005^2$.
-The individual Paper IV error already contains $A_{090}$; we remove that
-term before restoring the appropriate shared-extinction covariance.
-Defining $\sigma_{\mu,\rm nr}^2=\sigma_{\mu,\rm IV}^2-\sigma_{A_{090}}^2$
-and $\sigma_{\Delta A}=(1.4156-0.6021)\sigma_{E(B-V)}$, we obtain
+The coefficient 0.16 gives a term proportional to the adopted extinction;
+0.005 mag supplies a fixed term at low extinction. These are the
+prescription of the distance catalogue used for the anchors.
+The individual C26 modulus error already contains the $A_{090}$ error.
+Subtracting that variance isolates the anchor contribution to be combined
+with the shared-extinction covariance appropriate to each filter.
+With
+$\sigma_{\mu,\rm nr}^2=\sigma_{\mu,\rm C26}^2-\sigma_{A_{090}}^2$
+and $\sigma_{\Delta A}=(1.4156-0.6021)\sigma_{E(B-V)}$, the point errors are
 \begin{align}
  \sigma_{\Mbar_{150}}^2
  &=\sigma_{\mbar_{150},\rm int}^2+\sigma_{\mu,\rm nr}^2+\sigma_{\Delta A}^2,
@@ -312,137 +500,242 @@ and $\sigma_{\Delta A}=(1.4156-0.6021)\sigma_{E(B-V)}$, we obtain
  &=\sigma_{\mbar_{090},\rm int}^2+\sigma_{\mu,\rm nr}^2.
  \label{eq:point-errors}
 \end{align}
-The foreground colour--magnitude covariance is
-$-\sigma_{\Delta A}^2$ in F150W and zero in F090W, where the same
-$A_{090}$ cancels against the TRGB anchor. These statements concern only
-foreground extinction, not every shared-image covariance.
+The shared $A_{090}$ term cancels between the F090W SBF magnitude and its
+TRGB anchor. The resulting foreground covariance between colour and
+absolute magnitude is $-\sigma_{\Delta A}^2$ in F150W and zero in F090W.
+Other covariances arising from the shared images remain to be quantified.
 
-We derive the formal photometric colour error from the pixel-colour standard
-error within matched rings, combined as $\sum_r w_r^2\sigma_{C,r}^2$.
-Spatially correlated pixels and image-wide photometric systematics are
-not fully represented. A separate 0.01-mag colour-floor sensitivity test
-does not reverse the adopted model choice in either band.
+We derive the formal photometric colour variance from the pixel-colour
+standard errors within matched rings as
+$\sigma_{C,\rm phot}^2=\sum_r w_r^2\sigma_{C,r}^2$.
+The colour variance in Equation~\ref{eq:variance-fit} is
+$\sigma_C^2=\sigma_{C,\rm phot}^2+\sigma_{\Delta A}^2$; the shared
+foreground term also enters the colour--magnitude covariance above.
+Spatial pixel correlations and image-wide photometric systematics require
+a fuller error treatment. A sensitivity test with a 0.01-mag colour
+floor recovers the adopted model choice in each band.
 
-With $R_X=A_X/E(B-V)$ and $\sigma_E=\sigma_{E(B-V)}$, a target has
-$\mu=\mbar_{X,\rm obs}-R_XE(B-V)-f_X(C_0)$. Its measurement
-and reddening propagation is
+We include reddening in the distance calculation through
+$R_X=A_X/E(B-V)$, with $R_{090}=1.4156$, $R_{150}=0.6021$
+\citep{Anand2024} and $\sigma_E=\sigma_{E(B-V)}$.
+For $\mu=\mbar_{X,\rm obs}-R_XE(B-V)-f_X(C_0)$, the target variance is
 \begin{align}
  \sigma_{\rm target}^2={}&\sigma_{\mbar_X,\rm int}^2+
  [f'_X\sigma_{C,\rm phot}]^2 \nonumber\\
  &+[R_X-f'_X(R_{090}-R_{150})]^2\sigma_E^2.
  \label{eq:target}
 \end{align}
-This counts shared reddening once. The predictive error is
+This expression counts the shared reddening error once. The additional
+SBF--colour covariance from the shared images requires further assessment.
+The predictive errors are
 \begin{align}
  \sigma_{\mu,\rm int}^2&=\sigma_{\rm target}^2+
  \sigma_{\rm int}^2+\sigma_{\rm cal}^2,\\
  \sigma_{\mu,\rm abs}^2&=\sigma_{\mu,\rm int}^2+0.047^2.
  \label{eq:distance-errors}
 \end{align}
-We determine the scatter and finite-calibration terms from each
-13-galaxy LOO training set; $\sigma_{\rm cal}$ is the standard deviation
-of bootstrap predictions (300 realisations for F150W, 350 for F090W).
-The 0.047-mag common TRGB/NGC 4258 scale \citep{Reid2019,Chazov2026} moves
-all absolute distances together.
+The fitted scatter $\sigma_{\rm int}$ and finite-calibration term
+$\sigma_{\rm cal}$ are determined from each 13-galaxy LOO training set.
+The latter is the standard deviation of predictions from successful fits
+among 300 bootstrap resampling attempts for F150W and 350 for F090W.
+It measures uncertainty in the
+fitted mean relation. The intrinsic term describes the additional
+dispersion of individual targets around that relation.
 
-For the absolute F150W zero point, common TRGB, flux-scale and PSF-stamp
-terms are 0.047, 0.0108 and 0.0167 mag, combining to 0.0510 mag.
-The latter two cancel to first order between apparent and calibrated
-absolute magnitudes in a same-filter, same-pipeline distance.
-They are not added again as independent distance errors.
-We convert moduli using
-$D=10^{(\mu-25)/5}$ Mpc and
+We include the common TRGB zero-point error of 0.047 mag adopted by
+\citetalias{Chazov2026}. It combines, in quadrature, 0.027 mag from the
+TRGB measurement in NGC 4258, 0.032 mag from its geometric maser distance,
+and 0.020 mag for stellar-population effects \citep{Reid2019,Chazov2026}.
+This zero-point error shifts the distances of all galaxies together.
+The target's individual TRGB error enters the separate comparison
+between its SBF prediction and reference distance.
+
+We assign a common uncertainty of 0.051 mag to the absolute F150W
+calibration zero point by combining the TRGB scale, flux-scale allowance
+and PSF-stamp allowance of 0.047, 0.011 and 0.017 mag in quadrature.
+The PSF-stamp value is the maximum shift found in the stamp-size test;
+it represents sensitivity to that processing choice. Its interpretation
+as a Gaussian standard deviation would require an empirical distribution.
+For a distance measured and calibrated with the same filter and pipeline,
+a shared additive shift $\delta$ cancels in
+$(\mbar+\delta)-(\Mbar+\delta)=\mbar-\Mbar$.
+Object-dependent PSF errors remain in the individual measurement budget.
+
+We convert moduli to distances using $D=10^{(\mu-25)/5}$ Mpc and
 $\sigma_D\simeq(\ln10/5)D\sigma_\mu$.
-Validation residuals $\mu_{\rm SBF}-\mu_{\rm TRGB}$ instead include the
-individual target anchor error with its reddening covariance; the common
-TRGB zero point cancels. This validation uncertainty, the empirical LOO
-RMS and the full absolute distance error must not be interchanged.
+The tabulated absolute distance errors include the common TRGB scale.
+For a validation residual $\mu_{\rm SBF}-\mu_{\rm TRGB}$, that common
+zero point cancels, and the comparison includes the target's individual
+TRGB error and its reddening covariance. The empirical LOO RMS measures
+the observed dispersion of these residuals. Each of these quantities
+therefore has a specific role: absolute-distance error, error of a
+comparison, or observed predictive scatter.
+
+The error bars on a validation residual follow
+\begin{equation}
+ \begin{split}
+ \sigma_{\Delta\mu,i}^2={}&\sigma_{\mu,i,\rm int}^2
+ +\sigma_{\mu_{{\rm TRGB},i},\rm ind}^2\\
+ &-2\operatorname{Cov}(\widehat\mu_i^{\rm LOO},\mu_{{\rm TRGB},i}).
+ \end{split}
+ \label{eq:validation-error}
+\end{equation}
+Here the adopted covariance includes the shared foreground-extinction
+contribution. The common TRGB zero point cancels in the difference.
 
 \section{Results in F150W and F090W}
 \label{sec:results}
 
+We compare the colour response and distance precision of the two bands,
+then examine how the adopted measurements and distance anchors affect
+those results.
+
 \subsection{Measurements and model selection}
 
-Tables~\ref{tab:f150-measurements} and \ref{tab:f090-measurements} include
-all 14 objects. The tabulated absolute magnitudes are image measurements
-minus individual TRGB moduli, not values predicted by a colour law.
-Figure~\ref{fig:calibrations} and Table~\ref{tab:models} compare both
-primary models in each band.
+We fit constant and linear relations to all 14 galaxies to assess the
+evidence for a colour correction in each band.
+Tables~\ref{tab:f150-measurements} and \ref{tab:f090-measurements} list
+the measured quantities. Each tabulated absolute magnitude is the
+image-based apparent SBF magnitude minus the individual TRGB modulus.
+Figure~\ref{fig:calibrations} and Table~\ref{tab:models}
+compare the two primary models in each band.
 
 \begin{table*}[t]
 \centering
 \caption{F150W extinction-corrected measurements. $C_{090-150,0}$ is the
 matched colour; $\mbar_{150,0}$ is apparent SBF and
-$\Mbar_{150,0}=\mbar_{150,0}-\mu_{\rm TRGB}$. The individual
-$\sigma_{\Mbar}$ follows Equation~\ref{eq:point-errors}, excluding common
-zero points. $|\Delta\mbar|_{\rm ann}$ is the full absolute annular
-difference, not an error term; $\Delta\mu_{\rm LOO,const}$ is the
-colour-independent validation residual. HQ IV denotes Paper IV's quality
-flag and does not select the primary sample. All magnitudes are in mag.}
+$\Mbar_{150,0}=\mbar_{150,0}-\mu_{\rm TRGB}$.
+$\sigma_{\mbar,\rm int}$ covers the internal image-measurement terms
+in Equation~\ref{eq:measurement-error}; foreground extinction enters
+separately. The individual $\sigma_{\Mbar}$ follows
+Equation~\ref{eq:point-errors}; common zero points enter the shared budget.
+$|\Delta\mbar|_{\rm ann}$ is the full absolute annular difference,
+reported as a radial diagnostic; $\Delta\mu_{\rm LOO}$ is the predicted
+SBF modulus minus $\mu_{\rm TRGB}$ for the constant calibration.
+Env. denotes environment; Virgo denotes the broad Virgo region.
+HQ C26 denotes the high-quality
+flag of \citetalias{Chazov2026}; the primary sample includes both flag
+values. Photometric quantities,
+distance moduli and their differences are in mag.}
 \label{tab:f150-measurements}
-\papertable{\textwidth}{\input{../../materials/baseline/F150W/analysis/tables/go3055_article_measurements_constant.tex}}
+\papertable{\textwidth}{%
+\begin{tabular}{llrrrrrrrrc}
+\toprule
+Galaxy & Env. & $C_{090-150,0}$ & $\mbar_{150,0}$ & $\sigma_{\mbar,\rm int}$ & $\Mbar_{150,0}$ & $\sigma_{\Mbar}$ & $|\Delta\mbar|_{\rm ann}$ & $\mu_{\rm TRGB}$ & $\Delta\mu_{\rm LOO}$ & HQ C26 \\
+ & & (mag) & (mag) & (mag) & (mag) & (mag) & (mag) & (mag) & (mag) & \\
+\midrule
+NGC~1380 & Fornax & 0.510 & 28.087 & 0.015 & -3.321 & 0.029 & 0.099 & 31.408 & -0.122 & $+$ \\
+NGC~1399 & Fornax & 0.569 & 28.157 & 0.022 & -3.341 & 0.034 & 0.047 & 31.498 & -0.143 & $-$ \\
+NGC~1404 & Fornax & 0.559 & 28.177 & 0.014 & -3.189 & 0.028 & 0.110 & 31.366 & +0.020 & $+$ \\
+NGC~1549 & Other & 0.533 & 27.930 & 0.013 & -3.301 & 0.029 & 0.133 & 31.231 & -0.101 & $-$ \\
+NGC~3379 & Other & 0.558 & 27.012 & 0.012 & -3.066 & 0.030 & 0.269 & 30.078 & +0.152 & $+$ \\
+NGC~4374 & Virgo & 0.566 & 27.947 & 0.017 & -3.165 & 0.031 & 0.094 & 31.112 & +0.046 & $+$ \\
+NGC~4406 & Virgo & 0.616 & 27.849 & 0.017 & -3.247 & 0.030 & 0.097 & 31.096 & -0.042 & $+$ \\
+NGC~4472 & Virgo & 0.624 & 27.713 & 0.023 & -3.303 & 0.035 & 0.029 & 31.016 & -0.103 & $-$ \\
+NGC~4486 & Virgo & 0.652 & 27.808 & 0.049 & -3.238 & 0.055 & 0.054 & 31.046 & -0.033 & $-$ \\
+NGC~4552 & Virgo & 0.570 & 27.850 & 0.014 & -3.073 & 0.030 & 0.175 & 30.923 & +0.146 & $+$ \\
+NGC~4621 & Virgo & 0.566 & 27.688 & 0.013 & -3.133 & 0.028 & 0.173 & 30.821 & +0.081 & $+$ \\
+NGC~4636 & Virgo & 0.604 & 27.891 & 0.019 & -3.179 & 0.031 & 0.110 & 31.070 & +0.031 & $+$ \\
+NGC~4649 & Virgo & 0.623 & 27.873 & 0.017 & -3.136 & 0.030 & 0.043 & 31.009 & +0.077 & $-$ \\
+NGC~4697 & Virgo & 0.512 & 27.095 & 0.017 & -3.229 & 0.032 & 0.173 & 30.324 & -0.023 & $+$ \\
+\bottomrule
+\end{tabular}
+}
 \end{table*}
 
 \begin{table*}[t]
 \centering
 \caption{F090W extinction-corrected measurements, with the same object
 selection and definitions as Table~\ref{tab:f150-measurements}.
-$\sigma_{\mbar}$ is the internal image-measurement error from
+$\sigma_{\mbar,\rm int}$ is the internal image-measurement error from
 Equation~\ref{eq:measurement-error}; $\sigma_{\Mbar}$ additionally contains
 the individual TRGB term with the shared $A_{090}$ cancellation.
-The colour uses the F090W annular weights, rather than the F150W weights.}
+Both bands use the same $\mu_{\rm TRGB}$ anchors.
+Here $\Delta\mu_{\rm LOO}$ follows the adopted linear colour calibration.
+The colour uses the F090W annular weights.}
 \label{tab:f090-measurements}
-\papertable{\textwidth}{\input{../../materials/baseline/F150W/analysis/tables/go3055_article_measurements_f090w.tex}}
+\papertable{\textwidth}{%
+\begin{tabular}{llrrrrrrrrc}
+\toprule
+Galaxy & Env. & $C_{090-150,0}$ & $\mbar_{090,0}$ & $\sigma_{\mbar,\rm int}$ & $\Mbar_{090,0}$ & $\sigma_{\Mbar}$ & $|\Delta\mbar|_{\rm ann}$ & $\mu_{\rm TRGB}$ & $\Delta\mu_{\rm LOO}$ & HQ C26 \\
+ & & (mag) & (mag) & (mag) & (mag) & (mag) & (mag) & (mag) & (mag) & \\
+\midrule
+NGC~1380 & Fornax & 0.511 & 29.328 & 0.020 & -2.080 & 0.032 & 0.039 & 31.408 & -0.009 & $+$ \\
+NGC~1399 & Fornax & 0.569 & 29.616 & 0.023 & -1.882 & 0.034 & 0.079 & 31.498 & +0.089 & $-$ \\
+NGC~1404 & Fornax & 0.565 & 29.414 & 0.016 & -1.952 & 0.029 & 0.006 & 31.366 & +0.021 & $+$ \\
+NGC~1549 & Other & 0.539 & 29.214 & 0.027 & -2.017 & 0.037 & 0.045 & 31.231 & +0.003 & $-$ \\
+NGC~3379 & Other & 0.570 & 28.156 & 0.017 & -1.922 & 0.032 & 0.156 & 30.078 & +0.045 & $+$ \\
+NGC~4374 & Virgo & 0.566 & 29.163 & 0.023 & -1.949 & 0.034 & 0.029 & 31.112 & +0.024 & $+$ \\
+NGC~4406 & Virgo & 0.615 & 29.130 & 0.024 & -1.966 & 0.034 & 0.040 & 31.096 & -0.103 & $+$ \\
+NGC~4472 & Virgo & 0.626 & 29.128 & 0.016 & -1.888 & 0.031 & 0.018 & 31.016 & -0.040 & $-$ \\
+NGC~4486 & Virgo & 0.652 & 29.199 & 0.057 & -1.847 & 0.062 & 0.056 & 31.046 & -0.050 & $-$ \\
+NGC~4552 & Virgo & 0.574 & 29.025 & 0.019 & -1.898 & 0.033 & 0.088 & 30.923 & +0.062 & $+$ \\
+NGC~4621 & Virgo & 0.571 & 28.806 & 0.019 & -2.015 & 0.031 & 0.075 & 30.821 & -0.059 & $+$ \\
+NGC~4636 & Virgo & 0.603 & 29.097 & 0.024 & -1.973 & 0.034 & 0.041 & 31.070 & -0.083 & $+$ \\
+NGC~4649 & Virgo & 0.622 & 29.254 & 0.013 & -1.755 & 0.027 & 0.045 & 31.009 & +0.135 & $-$ \\
+NGC~4697 & Virgo & 0.517 & 28.198 & 0.016 & -2.126 & 0.031 & 0.057 & 30.324 & -0.086 & $+$ \\
+\bottomrule
+\end{tabular}
+}
 \end{table*}
 
 \begin{table*}[t]
 \centering
 \caption{Constant and linear calibrations for the same 14 galaxies.
-The linear form is $a+b(C_0-C_p)$, with $C_p=0.5675$ mag for F150W
-and 0.5703 mag for F090W. Lower AICc and LOO RMS are preferred;
-the adopted models are marked by an asterisk.
-$a$, $\sigma_{\rm int}$ and LOO RMS are in mag.}
+The linear form is $a+b(C_0-C_p)$, with $C_p=0.568$ mag for F150W
+and 0.570 mag for F090W. Lower AICc and LOO RMS are preferred;
+asterisks mark the adopted models.
+$a$, $\sigma_{\rm int}$ and LOO RMS are in mag. Coefficients are rounded
+at the stated pivots; predictions use the full-precision fits.}
 \label{tab:models}
 \papertable{\textwidth}{%
 \begin{tabular}{llrrrrr}
 \toprule
 Band & Model & $a$ & $b$ & $\sigma_{\rm int}$ & AICc & LOO RMS\\
 \midrule
-F150W & Constant$^*$ & -3.2078 & 0 & 0.0805 & -23.75 & 0.0925\\
-F150W & Linear & -3.2094 & 0.2315 & 0.0797 & -20.61 & 0.0981\\
-F090W & Constant & -1.949 & 0 & 0.086 & -21.84 & 0.0992\\
-F090W & Linear$^*$ & -1.9617 & 1.8890 & 0.0489 & -30.98 & 0.0684\\
+F150W & Constant$^*$ & -3.208 & 0 & 0.081 & -23.75 & 0.092\\
+F150W & Linear & -3.209 & 0.23 & 0.080 & -20.61 & 0.098\\
+F090W & Constant & -1.949 & 0 & 0.086 & -21.84 & 0.099\\
+F090W & Linear$^*$ & -1.962 & 1.89 & 0.049 & -30.98 & 0.068\\
 \bottomrule
 \end{tabular}}
 \end{table*}
 
-The adopted F150W relation is
+We adopt the F150W relation
 \begin{equation}
  \Mbar_{150,0}=-3.208\pm0.024_{\rm stat}\pm0.051_{\rm common}
  \quad{\rm mag},
  \label{eq:f150}
 \end{equation}
-with intrinsic scatter 0.081 mag. The statistical error is from
-2000 galaxy-level bootstrap zero points. The alternative linear slope
-0.2315 has an approximate $1\sigma$-equivalent bootstrap interval
-$[-0.2977,0.7217]$, including zero. The fit worsens AICc
-by 3.14 and the LOO RMS from 0.0925 to 0.0981 mag. Colour is therefore not required for the
-combined F150W measurements in this sample.
+with intrinsic scatter 0.081 mag. The statistical error describes the
+spread of the zero points obtained by resampling the galaxies in
+2000 bootstrap fits. Allowing a linear colour term gives a slope of
+0.23, with an approximate $1\sigma$-equivalent bootstrap interval
+$[-0.30,0.72]$ that includes zero. This extra parameter raises AICc
+by 3.14 and the LOO RMS from 0.092 to 0.098 mag. The constant
+calibration thus gives the preferred balance of fit quality and model
+complexity, together with the smaller internal prediction error.
+This preference applies to the combined F150W measurements in this sample.
 
-For F090W, the adopted calibration is
+We adopt the F090W calibration
 \begin{equation}
  \begin{split}
- \Mbar_{090,0}={}&(-1.9617\pm0.0157_{\rm boot})\\
- &+(1.8890\pm0.4424_{\rm boot})(C_0-0.5703),
+ \Mbar_{090,0}={}&(-1.962\pm0.016_{\rm boot})\\
+ &+(1.89\pm0.44_{\rm boot})(C_0-0.570),
  \end{split}
  \label{eq:f090}
 \end{equation}
-with intrinsic scatter 0.0489 mag. Its linear colour term improves AICc
-by 9.15 and reduces the LOO RMS by 0.0308 mag.
-A logarithmic relation changes AICc by only 0.33 and LOO RMS by
-0.0011 mag relative to the linear model, too little to justify
-a less direct population law. F150W nonlinear experiments likewise
-do not improve both model-selection criteria materially.
+with intrinsic scatter 0.049 mag. The coefficient errors describe the
+marginal bootstrap distributions of the intercept and slope.
+Calibration uncertainty enters Equation~\ref{eq:distance-errors} once,
+through the LOO $\sigma_{\rm cal}$ term, which accounts for the joint
+variation of the fitted coefficients. Including the linear colour term
+lowers AICc by 9.15 and reduces the LOO RMS by 0.031 mag.
+A logarithmic relation changes AICc by 0.33 and LOO RMS by
+0.0011 mag relative to the linear model. These small changes support
+retaining the linear form. For F150W, the constant calibration
+also remains preferred after the nonlinear experiments, using material
+improvement in both criteria as the requirement for additional complexity.
 
 \begin{figure*}[t]
 \centering
@@ -450,18 +743,21 @@ do not improve both model-selection criteria materially.
 \caption{Joint calibration comparison. The solid black line is the
 adopted constant in F150W (left) and linear colour relation in F090W
 (right); the dashed line is the alternative primary model.
-Each grey strip shows only the adopted $\pm\sigma_{\rm int}$, not
-a confidence interval on the fitted mean or a full distance error.
+Each grey strip shows the adopted $\pm\sigma_{\rm int}$.
+Uncertainty in the fitted mean and in a predicted distance has the
+separate definitions given in Section~\ref{sec:errors}.
 Red squares denote Fornax, blue circles the broad Virgo region, and
 grey triangles other environments; labels are NGC numbers. All 14
 galaxies enter each fit. Bars are individual $1\sigma$ colour and
-absolute-SBF errors, excluding common zero points.}
+absolute-SBF errors; common zero points enter the shared error budget.}
 \label{fig:calibrations}
 \end{figure*}
 
-The paired measurement variances in Figure~\ref{fig:measurement-variance}
-show how the same image-error prescription contributes in each band.
-They exclude the population and distance-calibration terms.
+We compare the sources of uncertainty in the measured apparent SBF
+magnitudes in Figure~\ref{fig:measurement-variance}. Each panel uses the
+same error prescription, so the segment sizes show how the image
+uncertainties differ between bands. Population scatter and uncertainty
+in the calibration enter when these magnitudes are converted to distances.
 
 \begin{figure*}[t]
 \centering
@@ -470,72 +766,87 @@ They exclude the population and distance-calibration terms.
 segment is a contribution $\sigma_j^2$; the total includes foreground
 extinction in addition to the internal terms of
 Equation~\ref{eq:measurement-error}. Both panels use the same galaxy
-order. These are not full distance uncertainties.}
+order. The plotted budget covers apparent-SBF measurements; full
+distance uncertainties also include the predictive terms in
+Equation~\ref{eq:distance-errors}.}
 \label{fig:measurement-variance}
 \end{figure*}
 
 \subsection{Comparison on the same galaxies}
 \label{sec:same8}
 
-For the eight objects common to this work and Paper III, the F150W
-constant and linear models give LOO RMS 0.1014 and 0.1103 mag.
-For Paper III F110W against $g-z$, a linear relation reduces RMS
-from 0.1114 to 0.0465 mag. Changing the galaxy list therefore does
-not explain the different colour response.
+We restrict the comparison to the eight objects shared with
+\citetalias{Jensen2025} to control for the galaxy selection.
+On these objects, the F150W constant and linear models give LOO RMS
+0.101 and 0.110 mag. For the \citetalias{Jensen2025} F110W measurements
+against $g-z$, a linear relation reduces RMS from 0.111 to 0.046 mag.
+The different colour response therefore persists for a fixed galaxy list.
 
 Figure~\ref{fig:same8} compares three SBF bands using both available
 colour indices. F150W has Pearson $r=0.28$ against F090W$-$F150W
 and $r=0.21$ against $g-z$ ($p=0.503$ and 0.611).
-F110W gives $r=0.82$ and 0.92 ($p=0.0127$ and 0.0010).
-Its relation persists for either colour, unlike the combined F150W
-measurements. Passband is therefore an important difference, but
-population response, distance prescription and reduction choices are
-not isolated well enough to establish a unique physical explanation.
+F110W gives $r=0.82$ and 0.92 ($p=0.013$ and 0.001).
+The F110W relation persists for either colour; the combined F150W
+measurements give weak correlations in both comparisons. Passband is
+therefore an important difference. A unique physical explanation still
+requires separating population response from the effects of the distance
+prescription and reduction choices.
 
 \begin{figure*}[t]
 \centering
-\paperfigure{materials/pasa/short/same8_colour.pdf}{\textwidth}
+\paperfigure{materials/pasa/short/same8_colour_j25.pdf}{\textwidth}
 \caption{Same-eight-galaxy comparison across SBF bands (rows) and colour
-indices (columns). Symbols identify environment as in
+indices (columns): JWST F090W$-$F150W and the Pan-STARRS-system $g-z$
+colours tabulated by \citetalias{Jensen2025}. Symbols identify environment as in
 Figure~\ref{fig:calibrations}; all points carry NGC labels and individual
-error bars. The ordinary least-squares lines are diagnostic, not the adopted
-calibrations. Each single strip is $\pm s_{\rm res}$, with
+error bars. We use the ordinary least-squares lines as correlation
+diagnostics and adopt the calibrations in Equations~\ref{eq:f150} and
+\ref{eq:f090} for distances. Each single strip is $\pm s_{\rm res}$, with
 $s_{\rm res}^2=\sum_i(y_i-\widehat y_i)^2/(8-2)$: observed residual
-scatter including measurement noise, not fitted intrinsic scatter or
-coefficient uncertainty.}
+scatter including measurement noise. Fitted intrinsic scatter and
+coefficient uncertainty are separate quantities.}
 \label{fig:same8}
 \end{figure*}
 
 \subsection{Distance recovery and error budgets}
 
-The adopted F150W and F090W relations give LOO RMS 0.0925 and 0.0684 mag
-and biases $-0.0010$ and $-0.0039$ mag, respectively
+We predict each galaxy's distance from the other 13 galaxies to measure
+internal recovery accuracy and assess the predictive error budget.
+The adopted F150W and F090W relations give LOO RMS 0.092 and 0.068 mag
+and biases $-0.001$ and $-0.004$ mag, respectively
 (Figure~\ref{fig:recovery}).
-Median internal predictive errors are 0.0865 and 0.0587 mag; including
-the common TRGB scale gives 0.0984 and 0.0752 mag.
+Median internal predictive errors are 0.087 and 0.059 mag; including
+the common TRGB scale gives 0.098 and 0.075 mag.
 Validation-pull RMS values are 1.08 and 1.12. All F150W targets and
 13 of 14 F090W targets lie within $2\sigma$; NGC 4649 is the
 $2.49\sigma$ F090W exception and is retained.
 
 \begin{figure*}[t]
 \centering
-\paperfigure{materials/pasa/short/distance_recovery.pdf}{\textwidth}
-\caption{LOO distance recovery for the adopted F150W constant (left)
-and F090W linear calibration (right). Each target is omitted from its
-calibration; dashed lines mark equality. Horizontal bars are individual
-TRGB errors and vertical bars are internal SBF predictive errors.
-The common absolute scale is excluded. Environment symbols and NGC
-labels follow Figure~\ref{fig:calibrations}. This is internal
-cross-validation, not an independent external test.}
+\paperfigure{materials/pasa/short/distance_recovery_residuals.pdf}{\textwidth}
+\caption{LOO distance validation, using a modulus--residual layout
+similar to Figure~2 of \citet{Riess2024}, for the adopted F150W constant (left)
+and F090W linear calibration (right). Upper panels compare the SBF and
+TRGB distance moduli; the diagonal marks equality. Lower panels show
+$\Delta\mu=\widehat\mu_{\rm SBF}^{\rm LOO}-\mu_{\rm TRGB}$ against
+$\mu_{\rm TRGB}$, with a horizontal zero line.
+Horizontal bars are individual TRGB errors. Upper vertical bars are
+internal SBF predictive errors; lower vertical bars include the target's
+TRGB error and shared-extinction covariance according to
+Equation~\ref{eq:validation-error}. The common TRGB zero point cancels
+in the residuals. Environment symbols and NGC labels follow
+Figure~\ref{fig:calibrations}. Each target uses a calibration fitted
+to the other 13 galaxies.}
 \label{fig:recovery}
 \end{figure*}
 
 Figures~\ref{fig:measurement-variance} and \ref{fig:distance-variance}
 distinguish uncertainty in the fluctuation measurement from uncertainty in
 the inferred distance. Stacked segments add \emph{variances}, in
-mag$^2$, not standard deviations. Small image errors do not imply
-equally small distance errors: fitted population scatter and finite
-calibration dominate much of the predictive budget.
+mag$^2$. Fitted intrinsic scatter and finite calibration dominate much
+of the predictive budget and raise the distance errors above the
+image-measurement errors. The fitted scatter can also absorb measurement
+effects beyond the scope of the adopted error model.
 
 
 
@@ -545,149 +856,322 @@ calibration dominate much of the predictive budget.
 \caption{Paired full LOO distance-error budgets. Segments show the
 individual measurement, colour/reddening propagation, intrinsic scatter,
 finite calibration and shared TRGB-scale variances. Colour contributes
-only for F090W. The common scale is displayed inside each total but
-is correlated between galaxies, not an independent per-object error.}
+only for F090W. The common scale enters each total and is correlated
+between galaxies.}
 \label{fig:distance-variance}
 \end{figure*}
 
 \subsection{Sensitivity and remaining measurement limitations}
 \label{sec:limitations}
 
-Paper IV thick-slice and Paper-III-style cluster anchors give F150W
-constant-model LOO RMS of approximately 0.093 mag, close to the primary
-result; cluster tests separate depth from shared mean-distance errors.
-Fixed quality cuts do not justify removing objects or restore a useful
-F150W colour law. The Virgo--Fornax step remains diagnostic, not a detection.
+We vary the distance anchors and measurement choices to identify the
+tested sensitivities and the validation still required.
+The \citetalias{Chazov2026} thick-slice anchors and cluster anchors
+constructed following \citetalias{Jensen2025} give F150W constant-model
+LOO RMS of approximately 0.093 mag, close to the primary result.
+The cluster tests separate depth from shared mean-distance errors.
+The constant F150W calibration remains preferred after the fixed quality
+cuts. The primary sample includes all galaxies; environmental offsets
+serve as sensitivity diagnostics.
 
-The radial trends differ. F150W inner and outer annuli have
+We compare the radial trends to assess how the sampled region affects
+the calibration. F150W inner and outer annuli have
 slopes 1.01 and 0.11 and intrinsic scatters 0.050 and 0.090 mag.
-F090W slopes are 2.62 and 1.18. Both rings are retained to match the
-published angular geometry, not because they are independent or equally
-stable. The null combined F150W colour result does not rule out a local
-population gradient.
+F090W slopes are 2.62 and 1.18. Both rings enter the adopted measurements
+to match the published angular geometry. They have shared error terms
+and differing stability. A local population gradient remains compatible
+with the combined F150W slope, which is consistent with zero.
 
-Internal PSF-size tests give maximum 129--257-pixel shifts of 0.0167 mag
-in F150W and 0.0128 mag in F090W; an empirical isolated-star validation
-is still missing. The F150W $0$--$2P_r$ test changes weighted magnitudes
+We test PSF size and the residual-source correction to measure their
+effects on the inferred SBF magnitude. Internal PSF-size tests give
+maximum 129--257-pixel shifts of 0.017 mag
+in F150W and 0.013 mag in F090W; empirical validation with isolated
+stars remains pending. The F150W $0$--$2P_r$ test changes weighted magnitudes
 by at most 0.0053 mag, and the special 1.35-mag globular-cluster widths
 for NGC 1399 and NGC 4472 change them by at most 0.00047 mag.
-This bounds the tested correction, not catalogue incompleteness itself.
+These shifts bound the tested correction; catalogue incompleteness
+requires separate validation.
 
-Relative to the former raw-residual winsorisation, the adopted
-normalised-space F150W branch shifts the combined magnitude by a median
-$-0.02954$ mag and up to $0.08798$ mag in absolute value. The order of
-operations is therefore a material methodological choice, not a negligible
-correction.
+We also compare the order of normalisation and winsorisation.
+Relative to winsorisation of the raw residuals, the adopted
+normalised-space F150W procedure shifts the combined magnitude by a median
+$-0.030$ mag and up to $0.088$ mag in absolute value. The order of
+operations therefore materially affects the measured magnitude.
 
-The adopted noise model has limitations. Median spectral reduced
+We assess the adopted noise model through the spectral fits.
+Median spectral reduced
 $\chi^2$ values are 19.94 (F150W) and 4.48 (F090W), even after conjugate
 mode counting is corrected. All adopted F150W ring fits have $P_1<0$;
-the intercept approximates a correlated-noise continuum locally and is
-not negative physical noise power. An empirical $N(k)$ extension
-is nearly degenerate with $E(k)$ (correlations 0.982--0.997) and
-does not provide a stable alternative. Archived synthetic FFT and
-winsorisation checks constrain normalisation, not full reduction
-systematics; they predate the bin-error correction and do not validate
-its uncertainty coverage. Detailed diagnostics are in the Technical notes.
+the intercept is a local approximation to the correlated-noise continuum,
+and physical noise power remains positive. An empirical $N(k)$ extension
+is nearly degenerate with $E(k)$ (correlations 0.982--0.997), which leaves
+that alternative unstable. Archived synthetic FFT and winsorisation
+checks constrain normalisation; full reduction
+systematics require further validation. The checks predate the bin-error
+correction, whose uncertainty
+coverage also awaits validation. The Technical notes contain the
+detailed diagnostics.
 
 \FloatBarrier
-\twocolumn[{
-\begin{minipage}{\textwidth}
+% Keep the two non-floating distance tables adjacent and allow a page break
+% between them; a single two-column heading box cannot split across pages.
+\onecolumn
 \section{Adopted distances}
 \label{sec:distances}
 
-Table~\ref{tab:distances} compares the adopted distances. Every error
-is a full absolute $1\sigma$ uncertainty in Mpc. TRGB IV and both JWST
-columns include the common 0.047-mag TRGB scale. The Paper III F110W
-reconstruction includes measurement and colour errors, slope uncertainty,
-0.060-mag population scatter and its 0.063-mag common scale; its
-0.016-mag transfer term is already included in that scale.
-The separate Jensen et al. (2015) F160W reconstruction includes
-measurement, colour and coefficient errors, 0.114-mag scatter and the
-0.10-mag common Cepheid zero point \citep{Jensen2015,Jensen2021,Jensen2025}.
-Common terms must be cancelled or represented through covariance when
-comparing columns; the tabulated errors apply to each
-absolute distance in isolation.
+We derive distances by comparing each measured apparent SBF magnitude
+with the absolute magnitude predicted by its filter calibration.
+The calibration for each target uses the other 13 galaxies, so its own
+TRGB distance serves as the comparison value. The resulting distances
+can then be compared with the published TRGB and HST measurements.
+Tables~\ref{tab:distances} and \ref{tab:distance-moduli} give the same
+distances in Mpc and as distance moduli in mag.
 
-\par\medskip
-\begin{minipage}{\textwidth}
+We include the listed absolute-scale contributions in the tabulated
+errors; the remaining systematic effects require further quantification.
+The TRGB column from
+\citetalias{Chazov2026} and both JWST columns include the common
+0.047-mag TRGB scale. The HST distances and their errors follow from the
+published measurements and calibrations, including the source papers'
+apparent-SBF errors. The \citetalias{Jensen2025} F110W reconstruction
+includes measurement and colour errors, slope uncertainty, the
+0.060-mag population-scatter
+prescription of \citet{Jensen2021}, and the 0.063-mag common scale of
+\citetalias{Jensen2025}. That scale already contains the 0.016-mag transfer
+term, which enters our budget once.
+
+We calculate F160W distance errors from measurement, colour and
+coefficient errors,
+the 0.114-mag calibration-residual RMS from Table~6 of \citet{Jensen2015},
+and their 0.10-mag common Cepheid-scale uncertainty (Section~4.2).
+The RMS provides a conservative comparison allowance. It measures the
+total observed scatter around the published calibration, including
+measurement scatter. Estimating the intrinsic component requires a
+decomposition of that total. Adding the full RMS to the measurement and
+colour errors can therefore count part of the scatter twice. The F160W
+error prescription remains approximate, and its interpretation as a
+$1\sigma$ interval requires validation.
+
+We quote an absolute error for each distance considered individually.
+Shared scale errors move several columns together: the common TRGB zero
+point, for example, shifts both JWST distance moduli by the same amount.
+That contribution cancels in their difference. Other shared terms enter
+comparisons through their covariance.
+
+\clearpage
+\noindent\begin{minipage}{\textwidth}
 \tableshowtrue\centering
-\captionof{table}{Final distances in Mpc with full absolute $1\sigma$
-errors. TRGB IV: individual thin-slice anchors; Jensen III: HST F110W;
-Jensen 2015: HST F160W. This work: colour-independent F150W and
-colour-dependent F090W LOO distances. Ellipses indicate absent comparison
-measurements. Shared scale terms remain correlated.}
+\captionof{table}{Adopted distances in Mpc with absolute-error budgets.
+Errors are quoted as $1\sigma$ standard uncertainties under the prescriptions in
+Section~\ref{sec:distances}; the F160W budget uses the approximate
+calibration-RMS allowance described there.
+TRGB (\citetalias{Chazov2026}): individual thin-slice anchors;
+\citetalias{Jensen2025}: HST F110W;
+\citet{Jensen2015}, hereafter \citetalias{Jensen2015}: HST F160W.
+This work: colour-independent F150W and
+colour-dependent F090W LOO distances. Ellipses mark gaps in the comparison
+data. Shared scale terms remain correlated. Errors are rounded to two
+significant digits, with each distance rounded to the same decimal place.}
 \label{tab:distances}
-\papertable{\textwidth}{\input{../../materials/baseline/F150W/analysis/tables/go3055_final_distance_comparison.tex}}
+% Data: materials/baseline/F150W/analysis/tables/go3055_final_distance_comparison.tex
+\papertable{\textwidth}{%
+\begin{tabular}{lccccc}
+\toprule
+Galaxy & TRGB (\citetalias{Chazov2026}) & \citetalias{Jensen2025} & \citetalias{Jensen2015} & This work & This work \\
+ & & F110W & F160W & F150W & F090W \\
+\midrule
+NGC~1380 & $19.12\pm0.47$ & $18.98\pm0.81$ & $20.1\pm1.5$ & $18.08\pm0.78$ & $19.04\pm0.75$ \\
+NGC~1399 & $19.93\pm0.49$ & $19.80\pm0.85$ & $20.3\pm1.5$ & $18.66\pm0.81$ & $20.77\pm0.68$ \\
+NGC~1404 & $18.76\pm0.46$ & $19.44\pm0.83$ & $19.8\pm1.5$ & $18.94\pm0.87$ & $18.94\pm0.64$ \\
+NGC~1549 & $17.63\pm0.44$ & \ldots & \ldots & $16.83\pm0.75$ & $17.65\pm0.64$ \\
+NGC~3379 & $10.37\pm0.26$ & \ldots & \ldots & $11.12\pm0.47$ & $10.58\pm0.35$ \\
+NGC~4374 & $16.69\pm0.42$ & \ldots & \ldots & $17.04\pm0.79$ & $16.87\pm0.59$ \\
+NGC~4406 & $16.57\pm0.41$ & \ldots & \ldots & $16.25\pm0.75$ & $15.80\pm0.55$ \\
+NGC~4472 & $15.97\pm0.40$ & $16.11\pm0.69$ & $16.2\pm1.2$ & $15.23\pm0.69$ & $15.68\pm0.60$ \\
+NGC~4486 & $16.19\pm0.40$ & \ldots & \ldots & $15.95\pm0.81$ & $15.82\pm0.76$ \\
+NGC~4552 & $15.30\pm0.39$ & $15.70\pm0.67$ & \ldots & $16.36\pm0.69$ & $15.74\pm0.53$ \\
+NGC~4621 & $14.59\pm0.36$ & \ldots & \ldots & $15.15\pm0.68$ & $14.20\pm0.47$ \\
+NGC~4636 & $16.37\pm0.40$ & $16.30\pm0.70$ & \ldots & $16.60\pm0.77$ & $15.75\pm0.55$ \\
+NGC~4649 & $15.91\pm0.39$ & $16.19\pm0.71$ & $15.9\pm1.2$ & $16.49\pm0.75$ & $16.93\pm0.53$ \\
+NGC~4697 & $11.61\pm0.29$ & $11.66\pm0.50$ & \ldots & $11.49\pm0.53$ & $11.16\pm0.39$ \\
+\bottomrule
+\end{tabular}
+}
 \end{minipage}
 \par\medskip
+
+\noindent\begin{minipage}{\textwidth}
+\tableshowtrue\centering
+\captionof{table}{Distance moduli $\mu\pm\sigma_\mu$ in mag for the same
+measurements and error prescriptions as Table~\ref{tab:distances}.
+Values follow from the saved unrounded moduli, with
+$D=10^{(\mu-25)/5}$ Mpc and
+$\sigma_D\simeq(\ln10/5)D\sigma_\mu$.
+The F160W uncertainties retain the approximate calibration-RMS allowance;
+common scale errors correlate the entries.}
+\label{tab:distance-moduli}
+% Source: materials/baseline/F150W/analysis/tables/go3055_final_distances_error_components.csv
+\papertable{\textwidth}{%
+\begin{tabular}{lccccc}
+\toprule
+Galaxy & TRGB (\citetalias{Chazov2026}) & \citetalias{Jensen2025} & \citetalias{Jensen2015} & This work & This work \\
+ & & F110W & F160W & F150W & F090W \\
+\midrule
+NGC~1380 & $31.408\pm0.053$ & $31.392\pm0.093$ & $31.52\pm0.16$ & $31.286\pm0.094$ & $31.399\pm0.086$ \\
+NGC~1399 & $31.498\pm0.054$ & $31.483\pm0.093$ & $31.54\pm0.16$ & $31.355\pm0.094$ & $31.587\pm0.071$ \\
+NGC~1404 & $31.366\pm0.053$ & $31.444\pm0.093$ & $31.49\pm0.17$ & $31.39\pm0.10$ & $31.387\pm0.073$ \\
+NGC~1549 & $31.231\pm0.054$ & \ldots & \ldots & $31.130\pm0.097$ & $31.234\pm0.078$ \\
+NGC~3379 & $30.078\pm0.055$ & \ldots & \ldots & $30.230\pm0.091$ & $30.123\pm0.073$ \\
+NGC~4374 & $31.112\pm0.054$ & \ldots & \ldots & $31.16\pm0.10$ & $31.136\pm0.075$ \\
+NGC~4406 & $31.096\pm0.053$ & \ldots & \ldots & $31.05\pm0.10$ & $30.993\pm0.076$ \\
+NGC~4472 & $31.016\pm0.054$ & $31.036\pm0.093$ & $31.05\pm0.17$ & $30.913\pm0.098$ & $30.976\pm0.084$ \\
+NGC~4486 & $31.046\pm0.053$ & \ldots & \ldots & $31.01\pm0.11$ & $31.00\pm0.10$ \\
+NGC~4552 & $30.923\pm0.055$ & $30.979\pm0.093$ & \ldots & $31.069\pm0.092$ & $30.985\pm0.073$ \\
+NGC~4621 & $30.821\pm0.054$ & \ldots & \ldots & $30.902\pm0.098$ & $30.762\pm0.072$ \\
+NGC~4636 & $31.070\pm0.054$ & $31.060\pm0.093$ & \ldots & $31.10\pm0.10$ & $30.987\pm0.075$ \\
+NGC~4649 & $31.009\pm0.053$ & $31.046\pm0.095$ & $31.00\pm0.17$ & $31.086\pm0.099$ & $31.144\pm0.067$ \\
+NGC~4697 & $30.324\pm0.055$ & $30.334\pm0.093$ & \ldots & $30.30\pm0.10$ & $30.238\pm0.075$ \\
+\bottomrule
+\end{tabular}
+}
 \end{minipage}
-}]
+\par\medskip
+\twocolumn
 
 \section{Discussion}
 
-F090W provides the tighter internal distance calibration on these
-14 galaxies. F150W remains competitive without colour, while a common
-population law for both filters is not supported. The comparison with
-the same eight Paper III galaxies shows that the difference is not
-simply a change in sample membership or choice of colour index.
-However, the significant inner-annulus F150W trend and the limited
-colour range preclude a universal claim of F150W colour independence.
+We interpret the calibrations within the observed population range and
+assess the checks needed to establish their external accuracy. F090W
+provides the tighter internal distance calibration on these 14 galaxies.
+The adopted F150W relation is constant over the sampled colour range.
+In the same eight galaxies from
+\citetalias{Jensen2025}, the different colour responses persist for both
+colour indices. The significant inner-annulus F150W trend and the limited
+colour range confine our preference for a constant F150W calibration to
+the combined measurements and population range examined here.
 
-Under the full-error convention, median uncertainties are 0.70 Mpc
-for the eight Paper III F110W overlaps, 0.75 Mpc for F150W and
-0.57 Mpc for F090W. These medians describe different overlap sets
-and distances, so they do not provide a controlled demonstration of universal
-instrumental superiority. The five F160W comparisons give an
-SBF-modulus offset $-0.119\pm0.133$ mag using joint covariance,
-which does not establish a significant absolute-scale mismatch.
-The Technical notes give the conditional covariance assumptions.
+\subsection{Individual distance residuals}
 
-LOO evaluates distances with common reductions and a shared anchor scale,
-so it cannot measure external accuracy or uncover an offset common to every
-calibrator. Residual structure, correlated noise, empirical PSF
-normalisation and formal colour errors remain important limitations.
-No internal-dust or object-specific SBF $K$-correction has been applied.
-All targets have $z<0.007$, but an ordinary integrated-light
-$K$ estimate is not a bound on the luminosity-moment-weighted SBF
-correction \citep{Cervino2008}. No empirical internal-dust upper limit
-is claimed. Cosmological flux dimming is already represented through
-luminosity distance; an extra Tolman term is not added \citep{Hogg1999}.
-An independent sample and more complete noise/population treatment
-are needed before claiming external precision at the internal LOO level.
+We examine the signs of the residuals in Figure~\ref{fig:recovery} to
+identify the galaxies behind the observed dispersion. F090W has seven
+positive and seven negative $\Delta\mu$ values, with a mean of
+$-0.004$ mag. The largest positive residuals are NGC 4649
+($+0.135$ mag), NGC 1399 ($+0.089$ mag) and NGC 4552 ($+0.062$ mag).
+NGC 4406 ($-0.103$ mag), NGC 4697 ($-0.086$ mag), NGC 4636
+($-0.083$ mag) and NGC 4621 ($-0.059$ mag) lie below the zero line.
+NGC 4649 has the largest standardised residual, $2.49\sigma$.
+The near-zero sample mean accompanies these object-dependent deviations.
+For a fixed TRGB distance, a positive residual corresponds to an
+SBF magnitude fainter than the calibrated prediction; a negative residual
+corresponds to a brighter fluctuation magnitude.
+
+We find a similar balance in F150W, whose mean residual is $-0.001$ mag.
+The bright-side deviations include NGC 1399 ($-0.143$ mag), NGC 1380
+($-0.122$ mag), NGC 4472 ($-0.103$ mag) and NGC 1549 ($-0.101$ mag).
+NGC 3379 ($+0.152$ mag) and NGC 4552 ($+0.146$ mag) lie on the faint
+side. The three Fornax galaxies have a descriptive mean of $-0.082$ mag
+in F150W and $+0.033$ mag in F090W. The corresponding Virgo-region means
+are $+0.020$ and $-0.022$ mag, with individual objects on both sides
+of zero. These subgroup means describe the present sample; their
+statistical interpretation requires the covariance of the overlapping
+LOO training sets and a larger sample in each environment. Stellar
+population differences and residual image structure both remain
+possible contributors to the individual offsets.
+
+\subsection{Fluctuation brightness across filters}
+
+We compare the measured absolute SBF magnitudes to distinguish the
+passband dependence of stellar fluctuations from distance residuals.
+The median $\Mbar_{150,0}-\Mbar_{090,0}$ is $-1.24$ mag, with values
+from $-1.46$ to $-1.10$ mag: F150W fluctuations are brighter in this
+sample. For stellar luminosities $L_{X,j}$ and expected numbers $n_j$,
+the fluctuation luminosity is
+$\overline L_X=\sum_j n_jL_{X,j}^2/\sum_j n_jL_{X,j}$.
+The squared luminosity in the numerator gives luminous cool giants a
+large contribution in the near infrared \citep{Jensen2015}.
+This fluctuation colour probes a different luminosity weighting from
+the integrated F090W$-$F150W colour. Quantifying the roles of age,
+metallicity and evolved-star phases requires stellar-population models.
+
+For the five galaxies with HST F160W measurements, the observed
+$\mbar_{150,0}-\mbar_{160,0}$ values are $+0.12$ to $+0.29$ mag.
+Their fluctuations are brighter in F160W. Each passband has its own
+absolute calibration, which enters the comparison of distance moduli
+below.
+
+\subsection{Distance uncertainties and external accuracy}
+
+We compare the distance errors under the adopted absolute-error
+convention. Median uncertainties are
+0.70 Mpc for the eight \citetalias{Jensen2025} F110W overlaps, 0.75 Mpc
+for F150W and 0.57 Mpc for F090W. Each median describes its own overlap
+set and distance distribution. A controlled comparison of instrumental
+performance would require matched samples. With the retained F160W
+calibration-RMS allowance and our adopted joint-covariance prescription,
+the five F160W comparisons give an SBF-modulus offset
+$-0.12\pm0.13$ mag. Under these assumptions, the offset is statistically
+consistent with zero. The Technical notes specify the conditional
+covariance assumptions.
+
+We evaluate internal distance recovery through LOO tests with common
+reductions and a shared anchor scale. External accuracy and offsets
+shared by all calibrators require a separate validation sample. Residual structure,
+correlated noise, empirical PSF normalisation and formal colour errors
+also require further assessment. Internal dust and object-specific SBF
+$K$ corrections remain to be assessed for the reported distances. All targets have
+$z<0.007$; bounding the luminosity-moment-weighted SBF correction requires
+a dedicated estimate beyond ordinary integrated-light $K$ calculations
+\citep{Cervino2008}. An empirical upper limit on internal dust remains
+to be established. Cosmological flux dimming enters once, through
+luminosity distance \citep{Hogg1999}. Establishing external precision at
+the internal LOO level requires an independent sample and a more complete
+treatment of noise and stellar populations.
 
 \section{Conclusions}
 
-The same image-measurement procedure yields two useful but distinct
-TRGB-anchored calibrations. All 14 targets are retained.
-A constant $\Mbar_{150,0}=-3.208$ mag gives F150W LOO RMS
-0.0925 mag; colour does not improve that prediction.
-F090W instead favours a linear colour slope $1.889\pm0.442$ and
-reaches 0.0684-mag LOO RMS. The median full absolute errors are
-0.0984 and 0.0752 mag, respectively. These are internal results with
-explicit common-scale and unresolved measurement systematics,
-not an independent validation of the absolute distance scale.
+We measured SBF in JWST F090W and F150W images using a common procedure
+and calibrated the absolute fluctuation magnitudes against TRGB distances.
+This comparison tests the colour correction and the internal distance
+precision achievable in each filter. The adopted constant magnitude
+$\Mbar_{150,0}=-3.208$ mag for F150W gives LOO RMS 0.092 mag.
+The F090W calibration has a linear colour slope
+$1.89\pm0.44$ and gives 0.068-mag LOO RMS. The median full absolute
+errors are 0.098 and 0.075 mag, respectively. These results quantify
+internal performance with explicit common-scale errors and measurement
+systematics that still require assessment. Independent validation of the
+absolute distance scale remains a further step.
 
 \section{Data and code availability}
 
-The calibrated JWST observations are public in MAST under GO-3055,
+We identify the archive observations and retain the processing record so
+that readers can trace the inputs to our calibrations. The calibrated
+JWST observations are public in the Mikulski Archive for Space Telescopes
+(MAST) under GO-3055,
 \href{https://doi.org/10.17909/z9ch-wk24}{doi:10.17909/z9ch-wk24}.
-Derived tables, image products, analysis code and the accompanying
-Technical notes are retained in the version-controlled project.
-The implementation uses NumPy, SciPy, Astropy, Photutils,
+The version-controlled project contains the derived tables, image
+products, analysis code and accompanying Technical notes.
+Our implementation uses NumPy, SciPy, Astropy, Photutils,
 Matplotlib and STPSF \citep{Harris2020,Virtanen2020,Astropy2022,
-Hunter2007,Perrin2014}; exact processing versions and input-header
-contexts are recorded in the Technical notes. The 28 input mosaics
-have mixed archive pipeline/CRDS contexts rather than a uniform local
-reprocessing. A permanent public code/data release has not yet been
-assigned; the local repository is not presented here as a public release.
+Hunter2007,Perrin2014}. The Technical notes record exact processing
+versions and input-header contexts. The 28 input mosaics enter the
+analysis as delivered by the archive, with mixed pipeline and Calibration
+Reference Data System (CRDS) contexts. The derived code and data remain
+in the local repository; a permanent public release and its identifier
+remain pending.
 
 % Before submission: confirm authors/contact, funding/competing interests,
 % acknowledgements, public archive/DOI, and the required AI-use disclosure.
-% No scientific or administrative declarations have been invented here.
+% Scientific and administrative declarations require author confirmation.
 \FloatBarrier
 
 \begin{thebibliography}{99}
+\bibitem[Anand et al.(2024)]{Anand2024}
+Anand, G. S., Riess, A. G., Yuan, W., et al. 2024,
+\emph{Tip of the Red Giant Branch Distances with JWST:
+An Absolute Calibration in NGC 4258 and First Applications
+to Type Ia Supernova Hosts},
+ApJ, 966, 89, doi:10.3847/1538-4357/ad2e0a.
+
 \bibitem[Astropy Collaboration et al.(2022)]{Astropy2022}
 Astropy Collaboration, Price-Whelan, A. M., Lim, P. L., et al. 2022,
 ApJ, 935, 167, doi:10.3847/1538-4357/ac7c74.
@@ -720,7 +1204,7 @@ Jensen, J. B., Tonry, J. L., Barris, B. J., et al. 2003,
 ApJ, 583, 712, doi:10.1086/345430.
 
 \bibitem[Jensen et al.(2015)]{Jensen2015}
-Jensen, J. B., Blakeslee, J. P., Ma, C.-P., et al. 2015,
+Jensen, J. B., Blakeslee, J. P., Gibson, Z., et al. 2015,
 ApJ, 808, 91, arXiv:1505.00400.
 
 \bibitem[Jensen et al.(2021)]{Jensen2021}
@@ -740,6 +1224,10 @@ Proc. SPIE, 9143, 91433X, doi:10.1117/12.2056689.
 \bibitem[Reid et al.(2019)]{Reid2019}
 Reid, M. J., Pesce, D. W., \& Riess, A. G. 2019,
 ApJL, 886, L27, doi:10.3847/2041-8213/ab552d.
+
+\bibitem[Riess et al.(2024)]{Riess2024}
+Riess, A. G., Scolnic, D., Anand, G. S., et al. 2024,
+ApJ, 977, 120, doi:10.3847/1538-4357/ad8c21.
 
 \bibitem[Tonry \& Schneider(1988)]{TonrySchneider1988}
 Tonry, J. L., \& Schneider, D. P. 1988, AJ, 96, 807.
