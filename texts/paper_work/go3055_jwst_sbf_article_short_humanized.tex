@@ -104,43 +104,71 @@ Galaxy distances -- Elliptical galaxies -- Infrared photometry
 
 \section{Introduction}
 
-Galaxy distances set the scale for luminosities, physical sizes and the
-local expansion rate. Cepheids provide distances through their
-period--luminosity relation. The TRGB provides a luminosity reference at
-the onset of helium burning in low-mass red giants. Geometric distances,
-including the water-maser distance to NGC 4258, anchor these stellar
-indicators \citep{Reid2019,Anand2024}. SBF extends distance measurements to
-the unresolved stellar populations of early-type galaxies
-\citep{TonrySchneider1988}. Infrared SBF measurements with HST reach
-approximately 100 Mpc \citep{Jensen2021}.
+Galaxy distances turn observed fluxes and angular sizes into luminosities
+and physical dimensions. They also reveal the depth of nearby galaxy
+groups and clusters and provide a basis for measuring the local expansion
+rate. For elliptical and lenticular galaxies, the combined light of their
+stars contains a measurable distance signal: the small-scale graininess
+of the galaxy image. The surface brightness fluctuation (SBF) method uses
+this spatial structure to determine distances
+\citep{TonrySchneider1988,Jensen2015}.
 
-We measure SBF from the spatial variance of stellar light divided by its
-local mean flux. The apparent fluctuation flux decreases with distance.
-Its absolute value depends on the stellar luminosity function, with
-luminous evolved stars contributing strongly in the near infrared.
-Differences in stellar age and metallicity can therefore change the
-absolute SBF magnitude. Integrated colour can parameterise this population
-correction \citep{Jensen2003,Jensen2015,Jensen2021}.
+Each resolution element in a galaxy image contains light from many stars.
+Random differences in their numbers and luminosities produce brightness
+variations around the smooth galaxy profile. For a given stellar
+population, a more distant galaxy places more stars within each angular
+resolution element, and these relative variations become smaller. After
+accounting for the blurring by the telescope and other contributions to
+the variance, the stellar variance divided by the local mean flux gives
+an effective apparent stellar flux. This fluctuation flux decreases as
+the inverse square of distance. Its expression in magnitudes is the
+apparent SBF magnitude, $\mbar$; the difference between $\mbar$ and a
+calibrated absolute SBF magnitude, $\Mbar$, gives the distance modulus
+\citep{TonrySchneider1988,Jensen2015}.
 
-The TRGB--SBF project aims to connect the fluctuation distance scale to
-geometrically anchored TRGB distances. The HST F110W calibration of
-\citet{Jensen2025}, hereafter \citetalias{Jensen2025}, uses JWST TRGB
-measurements and mean distance anchors for Virgo and Fornax. Individual
-JWST TRGB distances for this programme are available from
-\citet{Chazov2026}, hereafter \citetalias{Chazov2026}. Together these
-measurements provide a reference for calibrating SBF directly in the
-JWST F090W and F150W filters.
+Luminous evolved stars contribute strongly to the fluctuations, making
+SBF particularly useful for the old stellar populations of early-type
+galaxies. Their bright near-infrared emission, together with the angular
+resolution of the Hubble Space Telescope (HST), has enabled infrared SBF
+measurements to approximately 100 Mpc \citep{Jensen2015,Jensen2021}.
+The relative contributions of these stars depend on age and metallicity,
+so the absolute fluctuation magnitude can vary between galaxies.
+Integrated colour provides an observable tracer of such population
+differences. The usefulness of a colour correction therefore needs to be
+established for each filter and calibration sample
+\citep{Jensen2003,Jensen2015}.
+
+We use galaxies with independently measured distances to establish the
+absolute SBF calibration. The tip of the red giant branch (TRGB) is a
+sharp feature in the luminosity function of resolved red giants,
+associated with the onset of helium burning in low-mass stars. Its
+calibrated luminosity supplies a distance reference tied to the geometric
+water-maser distance to NGC 4258 \citep{Reid2019,Anand2024}. The James Webb
+Space Telescope (JWST) can resolve these stars in the outer regions of
+nearby early-type galaxies, while their brighter inner regions provide
+the integrated light for SBF measurements. This connection is the basis
+of the TRGB--SBF project \citep{Jensen2025,Chazov2026}.
+
+The HST F110W calibration of \citet{Jensen2025}, hereafter
+\citetalias{Jensen2025}, uses JWST TRGB measurements and mean distance
+anchors for Virgo and Fornax. Individual JWST TRGB distances for this
+programme are available from \citet{Chazov2026}, hereafter
+\citetalias{Chazov2026}. These distances allow us to calibrate SBF directly
+in the JWST Near Infrared Camera (NIRCam) F090W and F150W filters and to
+test how the choice of filter affects the population correction and
+distance precision.
 
 We analyse the 14 early-type galaxies listed in
 Tables~\ref{tab:f150-measurements} and \ref{tab:f090-measurements}, using
 the same image-measurement procedure in both filters. Constant and linear
-relations between absolute SBF magnitude and colour are compared to choose
-a distance estimator for each band. Predictive accuracy is assessed by
-leaving each galaxy out of the calibration in turn. The following sections
-describe the measurement method, error calculation, calibrations and
-adopted distances. Technical derivations, complete residual-image mosaics
-and extended sensitivity tests are collected in the accompanying
-\emph{Technical notes}.
+relations between absolute SBF magnitude and colour are compared to
+assess the contribution of colour to distance prediction. Internal
+predictive accuracy is evaluated with leave-one-out (LOO) cross-validation:
+each galaxy receives a distance from a calibration fitted to the other
+13 galaxies. The following sections describe the measurement method,
+error calculation, calibrations and adopted distances. Technical
+derivations, complete residual-image mosaics and extended sensitivity
+tests are collected in the accompanying \emph{Technical notes}.
 
 \section{Data and common measurement method}
 \label{sec:method}
