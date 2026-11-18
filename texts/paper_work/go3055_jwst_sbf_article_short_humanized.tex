@@ -406,6 +406,47 @@ and common TRGB zero point make the predictions correlated. LOO therefore
 measures internal predictive accuracy for the adopted model family and
 reduction; external accuracy requires a separate galaxy sample.
 
+\subsection{Constant calibration and the equality line}
+\label{sec:constant-equality}
+
+We distinguish the fitted absolute-magnitude calibration from the
+reference line in the distance comparison. For F150W, the constant model
+assigns the mean absolute fluctuation magnitude
+$a=-3.208$ mag, or $-3.21$ mag when rounded to two decimal places.
+Individual calibration points retain their measured scatter around $a$.
+Using the full-sample value for every galaxy gives
+\begin{align}
+ \Mbar_{150,0,i}&=\mbar_{150,0,i}-\mu_{{\rm TRGB},i},\\
+ \widehat\mu_i^{\rm all}&=\mbar_{150,0,i}-a,\\
+ \widehat\mu_i^{\rm all}-\mu_{{\rm TRGB},i}
+ &=\Mbar_{150,0,i}-a.
+ \label{eq:constant-equality}
+\end{align}
+Thus, at a fixed zero point, the vertical displacement from the
+$1{:}1$ line is exactly the residual about the constant absolute
+magnitude. The two diagrams display the same residual in different
+coordinates. The diagonal has a prescribed slope of one and intercept
+of zero; its role is to mark equal distance moduli. A linear colour
+calibration also uses this equality reference when its predicted
+distances are compared with TRGB distances. Evidence for a colour term
+comes from the calibration-model comparison.
+
+For the F150W LOO points in Figure~\ref{fig:recovery}, each galaxy uses
+its own training-set zero point $a_{-i}$:
+\begin{align}
+ \Delta\mu_i^{\rm LOO}
+ &=\Mbar_{150,0,i}-a_{-i},\\
+ \Delta\mu_i^{\rm LOO}
+ &=(\Mbar_{150,0,i}-a)+(a-a_{-i}).
+ \label{eq:constant-loo}
+\end{align}
+The change from the full-sample prediction is therefore $a-a_{-i}$ for
+each target. A small change in the fitted zero point produces a small
+visual shift, with the prediction now obtained from the other 13
+galaxies. The validation concerns the scatter and offsets about the
+prescribed diagonal. Its interpretation remains conditional on the
+shared reduction and TRGB calibration described in Section~\ref{sec:loo}.
+
 \section{Common uncertainty model}
 \label{sec:errors}
 
@@ -864,7 +905,10 @@ TRGB error and shared-extinction covariance according to
 Equation~\ref{eq:validation-error}. The common TRGB zero point cancels
 in the residuals. Environment symbols and NGC labels follow
 Figure~\ref{fig:calibrations}. Each target uses a calibration fitted
-to the other 13 galaxies.}
+to the other 13 galaxies. The equality line has fixed unit slope and
+zero intercept. Equations~\ref{eq:constant-equality} and
+\ref{eq:constant-loo} give its relation to the F150W constant
+calibration and the target-specific LOO zero points.}
 \label{fig:recovery}
 \end{figure*}
 
@@ -1126,6 +1170,44 @@ $\mbar_{150,0}-\mbar_{160,0}$ values are $+0.12$ to $+0.29$ mag.
 Their fluctuations are brighter in F160W. Each passband has its own
 absolute calibration, which enters the comparison of distance moduli
 below.
+
+\subsection{Methodological specification and reproducibility}
+\label{sec:method-reproducibility}
+
+We assess the published method at the level needed to reproduce a
+numerical estimator. The HST studies describe the measurement sequence
+and its principal error sources \citep{Jensen2015,Jensen2021};
+\citetalias{Jensen2025} refines the calibrator measurements and updates
+the calibration. Reconstructing the implementation requires assembling
+details across this sequence of papers. The methodological summaries
+leave the discrete Fourier normalisation, mask normalisation and radial-bin
+covariance implicit. A quantitative reproduction requires these
+conventions alongside the spectral model $P_0E(k)+P_1$, the PSF flux
+aperture and the units of the fitted frequency interval. These details
+determine the meaning of the fitted amplitude and its formal uncertainty.
+
+Our tests demonstrate the size of the implementation effects. The
+129--257-pixel PSF comparison gives a nearly common F150W shift of
+0.015--0.017 mag, alongside detector-position variations of at most
+0.0043 mag. Changing the order of residual normalisation and
+winsorisation gives a median shift of $-0.030$ mag and an absolute
+maximum of 0.088 mag. The STPSF models and winsorisation are choices of
+our implementation; these tests quantify their influence. The larger
+shifts are comparable to, or exceed, individual image-measurement errors.
+An explicit operation order and absolute PSF normalisation therefore
+form part of the measurement specification.
+
+The transfer between image products also needs to be stated. The
+integer-pixel HST registration in \citet{Jensen2015,Jensen2021} preserves
+the noise properties underlying their white-noise term. Our resampled
+JWST \texttt{i2d} images require the additional correlated-noise checks
+in Section~\ref{sec:limitations}. Comparisons of precision likewise
+require the formulae for annular weights, shared error terms and
+conversion from apparent-magnitude errors to predictive distance errors.
+We specify our conventions in Section~\ref{sec:errors} and retain the
+remaining validation requirements explicitly. Documentation at this
+level is needed to attribute cross-study differences to stellar
+populations, instruments or processing choices.
 
 \subsection{Distance uncertainties and external accuracy}
 

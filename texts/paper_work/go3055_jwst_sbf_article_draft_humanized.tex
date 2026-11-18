@@ -829,6 +829,77 @@ and common TRGB zero point make the predictions correlated. LOO therefore
 measures internal predictive accuracy for the adopted model family and
 reduction; external accuracy requires a separate galaxy sample.
 
+\subsection{Constant calibration and the equality line}
+\label{sec:constant-equality}
+
+We distinguish the fitted absolute-magnitude calibration from the
+reference line in the distance comparison. For F150W, the constant model
+assigns the mean absolute fluctuation magnitude
+$a=-3.208$ mag, or $-3.21$ mag when rounded to two decimal places.
+Individual calibration points retain their measured scatter around $a$.
+Using the full-sample value for every galaxy gives
+\begin{align}
+ \Mbar_{150,0,i}&=\mbar_{150,0,i}-\mu_{{\rm TRGB},i},\\
+ \widehat\mu_i^{\rm all}&=\mbar_{150,0,i}-a,\\
+ \widehat\mu_i^{\rm all}-\mu_{{\rm TRGB},i}
+ &=\Mbar_{150,0,i}-a.
+ \label{eq:constant-equality}
+\end{align}
+Thus, at a fixed zero point, the vertical displacement from the
+$1{:}1$ line is exactly the residual about the constant absolute
+magnitude. The two diagrams display the same residual in different
+coordinates. The constant calibration is horizontal in the
+$\Mbar$--colour plane. In the distance-modulus plane, equality is
+represented by a diagonal with a prescribed slope of one and intercept
+of zero. This reference also applies to distances obtained from a
+linear colour calibration. The colour-law slope and the unit slope of
+the distance-comparison line refer to different pairs of variables.
+Evidence for a colour term comes from the calibration-model comparison.
+
+For the F150W LOO points in Figure~\ref{fig:loo}, each galaxy uses the zero
+point $a_{-i}$ fitted to the other 13 galaxies:
+\begin{align}
+ \widehat\mu_i^{\rm LOO}&=\mbar_{150,0,i}-a_{-i},\\
+ \Delta\mu_i^{\rm LOO}&=\Mbar_{150,0,i}-a_{-i},\\
+ \Delta\mu_i^{\rm LOO}
+ &=(\Mbar_{150,0,i}-a)+(a-a_{-i}).
+ \label{eq:constant-loo}
+\end{align}
+The change from the full-sample prediction is $a-a_{-i}$ for each
+target. A stable fitted zero point makes this shift visually small.
+Its statistical role is to evaluate a galaxy using a calibration
+estimated from the remaining objects. The full-sample residual measures
+agreement with a calibration to which that galaxy contributed; the LOO
+residual measures its prediction from the other calibrators.
+
+For illustration, a weighted-mean constant with fixed positive weights
+$w_i$ has fractional weight $h_i=w_i/\sum_jw_j$. Its full-sample
+residual $r_i=\Mbar_{150,0,i}-a$ and LOO residual obey
+\begin{equation}
+ \Delta\mu_i^{\rm LOO}=\frac{r_i}{1-h_i}.
+ \label{eq:constant-loo-fixed-weights}
+\end{equation}
+Equal fixed weights for 14 galaxies give the factor $14/13\simeq1.08$.
+This example explains the visual similarity of predictions obtained
+from different training samples. Our likelihood refits the
+intrinsic scatter and corresponding weights in each LOO training set;
+Equation~\ref{eq:constant-loo} gives the exact relation for the reported
+predictions.
+
+A shared additive shift $\delta$ in all apparent fluctuation magnitudes,
+with colours and measurement errors held fixed, also shifts the fitted
+zero points by $\delta$. The predicted modulus
+then satisfies
+\begin{equation}
+ (\mbar_{150,0,i}+\delta)-(a_{-i}+\delta)
+ =\mbar_{150,0,i}-a_{-i}.
+\end{equation}
+Such a common shift is absorbed by the calibration. The scatter and
+offsets around the equality line measure internal distance recovery
+under the adopted reduction and anchor scale. An external galaxy sample
+and absolute-normalisation checks provide the additional tests needed
+to establish transferable distance accuracy.
+
 \section{F150W results}
 \label{sec:f150-results}
 
@@ -1040,7 +1111,11 @@ Lower bars follow Equation~\ref{eq:validation-error}, including individual
 TRGB uncertainty and the foreground covariance. The common TRGB zero point
 cancels from the lower differences. Environment symbols and NGC labels follow
 Figure~\ref{fig:calibration}. The modulus-plus-residual layout follows the
-distance-comparison presentation of \citet{Riess2024}.}
+distance-comparison presentation of \citet{Riess2024}. The equality line
+has fixed unit slope and zero intercept.
+Section~\ref{sec:constant-equality} derives the relation between its
+vertical residuals, the constant F150W calibration and the
+target-specific LOO zero points.}
 \label{fig:loo}
 \end{figure*}
 
@@ -1827,6 +1902,90 @@ $\mbar_{150,0}-\mbar_{160,0}$ values are $+0.12$ to $+0.29$ mag.
 Their fluctuations are brighter in F160W. Each passband has its own
 absolute calibration, which enters the comparison of distance moduli
 below.
+
+\subsection{Methodological specification and reproducibility}
+\label{sec:method-reproducibility}
+
+We assess the published method at the level needed to reproduce a
+numerical estimator. Section~3 of \citet{Jensen2015} describes the
+WFC3/IR workflow and refers to earlier SBF methodology. Sections~3 and 6
+of \citet{Jensen2021} provide updated measurement and uncertainty
+procedures, and \citetalias{Jensen2025} applies those procedures to
+updated calibrator measurements and revises the calibration.
+Reconstructing an implementation therefore requires
+assembling a numerical prescription across successive papers. In these
+methodological summaries, the discrete Fourier convention, mask
+normalisation and radial-bin covariance remain implicit. A reproducible
+estimator requires these definitions alongside the published
+$P_0E(k)+P_1$ functional form. Their specification determines how a
+fitted coefficient becomes a fluctuation flux and how the reported fit
+error is obtained.
+
+We make the normalisation explicit by applying the same annular window,
+mean subtraction and Fourier scaling to the observed residual and the
+simulated expectation spectrum. This fixes the units of $P_0$ after
+division of the residual by $\sqrt M$. The PSF flux aperture requires
+separate attention. In our tests, detector-position variants change
+$\mbar_{150}$ by at most 0.0043 mag; independently generated
+129- and 257-pixel PSFs give a nearly common 0.015--0.017-mag shift.
+The ensemble spread and stamp-size comparison thus probe
+different aspects of PSF sensitivity. The later HST analyses also report
+revisions to PSF normalisation \citep{Jensen2021,Jensen2025}. A portable
+measurement prescription should specify the PSF flux normalisation,
+finite support and treatment of the wings, together with the test used
+to estimate their effect.
+
+The fitted frequencies and their errors require similar precision.
+Section~3.2 of \citet{Jensen2015} explains the rejection of low-frequency
+power from residual galaxy structure and gives a wavenumber cutoff.
+Applying such a cutoff to another pixel scale and Fourier array requires
+the associated frequency convention. We give frequencies in
+pixel$^{-1}$, the radial binning, the usable-pixel normalisation and the
+frequency-window sensitivity test. Our error calculation counts each
+conjugate Fourier pair once. Correlations between distinct modes
+introduced by the mask remain a further uncertainty. The conservative
+maximum of the formal fit error and frequency-window dispersion is our
+adopted allowance; its coverage requires simulation tests.
+
+We treat the image-processing choices as part of the measurement
+definition. The HST reductions of \citet{Jensen2015,Jensen2021} use
+integer-pixel registration to preserve the noise properties assumed for
+the constant term $P_1$. Our JWST \texttt{i2d} products contain the
+effects of resampling. The large spectral reduced $\chi^2$ values and
+negative fitted intercepts in Section~\ref{sec:pipeline-systematics}
+identify limits of the present transfer of that model. The noise-template
+test provides a diagnostic of this limitation. Winsorisation and the
+choice of STPSF models are also explicit features of our implementation.
+Changing the order of normalisation and winsorisation produces a median
+F150W shift of $-0.030$ mag and a maximum absolute shift of 0.088 mag.
+These changes can exceed individual image-measurement uncertainties,
+so the variable and spatial region used to define the threshold must
+accompany its quoted numerical value.
+
+Published uncertainty prescriptions also need to be transferred in
+full. \citet{Jensen2021} assesses the sky term by repeating the
+measurement after perturbing the background and combines annular
+measurements using uncertainty weights. Our sky allowance measures the
+change in the galaxy-light normalisation; a coupled sky and galaxy-model
+refit remains a validation requirement. Similarly, our assigned
+$\sigma(P_r)=0.25P_r$ describes an assumed allowance for the
+residual-source correction. Its sensitivity test and an empirical
+completeness experiment answer separate questions. The equations in
+Section~\ref{sec:errors} specify our annular weights and the error terms
+treated as shared across rings. They also distinguish apparent-magnitude
+errors, calibration-point errors and predictive distance errors. These
+definitions are needed for quantitative comparisons of precision.
+
+The calibration metadata complete this specification. \citetalias{Jensen2025}
+updates the colour measurements in matched annuli and the distance
+anchors; our primary calibration uses the individual
+\citetalias{Chazov2026} TRGB moduli. Filter, photometric system,
+measurement aperture and distance-anchor covariance must therefore
+accompany each comparison. Documenting these choices provides a basis
+for assessing the contributions of stellar populations, instruments and
+processing to cross-study differences.
+The remaining validation requirements of our implementation are stated
+below and in Section~\ref{sec:pipeline-systematics}.
 
 \subsection{Distance uncertainties and external accuracy}
 
