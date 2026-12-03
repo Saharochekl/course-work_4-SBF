@@ -1,0 +1,819 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/aob3oy",
+    "id": "aob3oy",
+    "slide": 7,
+    "layoutId": "16ba4ada-deb4-41a8-8244-6e8c7dbd0c5e",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "52dea598-822b-4497-b4de-bee185e3c955",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "Arial"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "16ba4ada-deb4-41a8-8244-6e8c7dbd0c5e",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "52dea598-822b-4497-b4de-bee185e3c955",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "52dea598-822b-4497-b4de-bee185e3c955",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jm9grupw",
+      "id": "1",
+      "name": "МЕТОД",
+      "bbox": [
+        56,
+        28,
+        1040,
+        26
+      ],
+      "geometry": "rect",
+      "text": "МЕТОД",
+      "textPreview": "МЕТОД",
+      "resolvedFontSize": 17,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 17,
+        "typeface": "Arial",
+        "color": "#526674",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "МЕТОД"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "МЕТОД",
+          "resolvedTextStyle": {
+            "fontSize": 17,
+            "typeface": "Arial",
+            "color": "#526674",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "МЕТОД",
+              "fontSize": 17,
+              "typeface": "Arial",
+              "color": "#526674",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/knix0zqh",
+      "id": "2",
+      "name": "Вычесть галактику — оставить флуктуации",
+      "bbox": [
+        56,
+        72,
+        1168,
+        112
+      ],
+      "geometry": "rect",
+      "text": "Вычесть галактику — оставить флуктуации",
+      "textPreview": "Вычесть галактику — оставить флуктуации",
+      "resolvedFontSize": 44,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 44,
+        "typeface": "Arial",
+        "color": "#142735",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Вычесть галактику — оставить флуктуации"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Вычесть галактику — оставить флуктуации",
+          "resolvedTextStyle": {
+            "fontSize": 44,
+            "typeface": "Arial",
+            "color": "#142735",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Вычесть галактику — оставить флуктуации",
+              "fontSize": 44,
+              "typeface": "Arial",
+              "color": "#142735",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5obyt472",
+      "id": "3",
+      "name": "07",
+      "bbox": [
+        1168,
+        681,
+        56,
+        22
+      ],
+      "geometry": "rect",
+      "text": "07",
+      "textPreview": "07",
+      "resolvedFontSize": 17,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 17,
+        "typeface": "Arial",
+        "color": "#526674",
+        "alignment": "right",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "07"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "07",
+          "resolvedTextStyle": {
+            "fontSize": 17,
+            "typeface": "Arial",
+            "color": "#526674",
+            "alignment": "right"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "07",
+              "fontSize": 17,
+              "typeface": "Arial",
+              "color": "#526674",
+              "alignment": "right"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/bu1gnit0",
+      "id": "4",
+      "bbox": [
+        56,
+        198,
+        400,
+        400
+      ],
+      "alt": "ic2597_original.png",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "bf27beff-2f94-4926-b800-10f03bfe68c6",
+        "contentType": "image/png",
+        "byteLength": 125644
+      }
+    },
+    {
+      "order": 5,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/atsfedsf",
+      "id": "5",
+      "bbox": [
+        472,
+        198,
+        400,
+        400
+      ],
+      "alt": "ic2597_residual.png",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "e655b328-301a-41ee-a68a-91cd9e7c347d",
+        "contentType": "image/png",
+        "byteLength": 196021
+      }
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/sb2x4jqt",
+      "id": "6",
+      "name": "IC 2597: исходный кадр",
+      "bbox": [
+        56,
+        607,
+        400,
+        37
+      ],
+      "geometry": "rect",
+      "text": "IC 2597: исходный кадр",
+      "textPreview": "IC 2597: исходный кадр",
+      "resolvedFontSize": 25,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 25,
+        "typeface": "Arial",
+        "color": "#526674",
+        "alignment": "center",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "IC 2597: исходный кадр"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "IC 2597: исходный кадр",
+          "resolvedTextStyle": {
+            "fontSize": 25,
+            "typeface": "Arial",
+            "color": "#526674",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "IC 2597: исходный кадр",
+              "fontSize": 25,
+              "typeface": "Arial",
+              "color": "#526674",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/tcbyx47e",
+      "id": "7",
+      "name": "Модель вычтена, источники закрыты",
+      "bbox": [
+        470,
+        607,
+        417,
+        55
+      ],
+      "geometry": "rect",
+      "text": "Модель вычтена, источники закрыты",
+      "textPreview": "Модель вычтена, источники закрыты",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Arial",
+        "color": "#526674",
+        "alignment": "center",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Модель вычтена, источники закрыты"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Модель вычтена, источники закрыты",
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "typeface": "Arial",
+            "color": "#526674",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Модель вычтена, источники закрыты",
+              "fontSize": 24,
+              "typeface": "Arial",
+              "color": "#526674",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mtgfq58j",
+      "id": "8",
+      "name": "Q = (I − M) / √M",
+      "bbox": [
+        911,
+        244,
+        316,
+        122
+      ],
+      "geometry": "rect",
+      "text": "Q = (I − M) / √M",
+      "textPreview": "Q = (I − M) / √M",
+      "resolvedFontSize": 34,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 34,
+        "typeface": "Arial",
+        "color": "#087F7A",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Q = (I − M) / √M"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Q = (I − M) / √M",
+          "resolvedTextStyle": {
+            "fontSize": 34,
+            "typeface": "Arial",
+            "color": "#087F7A",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Q = (I − M) / √M",
+              "fontSize": 34,
+              "typeface": "Arial",
+              "color": "#087F7A",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nepgjap4",
+      "id": "9",
+      "name": "I — кадр без фона\nM — гладкая модель",
+      "bbox": [
+        911,
+        385,
+        308,
+        101
+      ],
+      "geometry": "rect",
+      "text": "I — кадр без фона\nM — гладкая модель",
+      "textPreview": "I — кадр без фона | M — гладкая модель",
+      "resolvedFontSize": 25,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 25,
+        "typeface": "Arial",
+        "color": "#142735",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "I — кадр без фона"
+          },
+          {
+            "index": 2,
+            "text": "M — гладкая модель"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "I — кадр без фона",
+          "resolvedTextStyle": {
+            "fontSize": 25,
+            "typeface": "Arial",
+            "color": "#142735",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "I — кадр без фона",
+              "fontSize": 25,
+              "typeface": "Arial",
+              "color": "#142735",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "M — гладкая модель",
+          "resolvedTextStyle": {
+            "fontSize": 25,
+            "typeface": "Arial",
+            "color": "#142735",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "M — гладкая модель",
+              "fontSize": 25,
+              "typeface": "Arial",
+              "color": "#142735",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/z2dwjmdo",
+      "id": "10",
+      "name": "Деление на √M\nубирает ожидаемое\nрадиальное изменение\nамплиту",
+      "bbox": [
+        911,
+        492,
+        308,
+        140
+      ],
+      "geometry": "rect",
+      "text": "Деление на √M\nубирает ожидаемое\nрадиальное изменение\nамплитуды.",
+      "textPreview": "Деление на √M | убирает ожидаемое | радиальное изменение | амплитуды.",
+      "resolvedFontSize": 25,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 25,
+        "typeface": "Arial",
+        "color": "#142735",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 4,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Деление на √M"
+          },
+          {
+            "index": 2,
+            "text": "убирает ожидаемое"
+          },
+          {
+            "index": 3,
+            "text": "радиальное изменение"
+          },
+          {
+            "index": 4,
+            "text": "амплитуды."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Деление на √M",
+          "resolvedTextStyle": {
+            "fontSize": 25,
+            "typeface": "Arial",
+            "color": "#142735",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Деление на √M",
+              "fontSize": 25,
+              "typeface": "Arial",
+              "color": "#142735",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "убирает ожидаемое",
+          "resolvedTextStyle": {
+            "fontSize": 25,
+            "typeface": "Arial",
+            "color": "#142735",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "убирает ожидаемое",
+              "fontSize": 25,
+              "typeface": "Arial",
+              "color": "#142735",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "радиальное изменение",
+          "resolvedTextStyle": {
+            "fontSize": 25,
+            "typeface": "Arial",
+            "color": "#142735",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "радиальное изменение",
+              "fontSize": 25,
+              "typeface": "Arial",
+              "color": "#142735",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "амплитуды.",
+          "resolvedTextStyle": {
+            "fontSize": 25,
+            "typeface": "Arial",
+            "color": "#142735",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "амплитуды.",
+              "fontSize": 25,
+              "typeface": "Arial",
+              "color": "#142735",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/y14fqhc3",
+      "id": "11",
+      "name": "Jensen et al. (2021), ApJS 255, 21, Fig. 1; CC BY 4.0 (фрагм",
+      "bbox": [
+        56,
+        682,
+        1100,
+        22
+      ],
+      "geometry": "rect",
+      "text": "Jensen et al. (2021), ApJS 255, 21, Fig. 1; CC BY 4.0 (фрагменты)",
+      "textPreview": "Jensen et al. (2021), ApJS 255, 21, Fig. 1; CC BY 4.0 (фрагменты)",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 15,
+        "typeface": "Arial",
+        "color": "#526674",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Jensen et al. (2021), ApJS 255, 21, Fig. 1; CC BY 4.0 (фрагменты)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Jensen et al. (2021), ApJS 255, 21, Fig. 1; CC BY 4.0 (фрагменты)",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Arial",
+            "color": "#526674",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Jensen et al. (2021), ApJS 255, 21, Fig. 1; CC BY 4.0 (фрагменты)",
+              "fontSize": 15,
+              "typeface": "Arial",
+              "color": "#526674",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

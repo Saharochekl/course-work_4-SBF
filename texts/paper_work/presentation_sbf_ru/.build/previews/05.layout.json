@@ -1,0 +1,739 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/9q2byd",
+    "id": "9q2byd",
+    "slide": 5,
+    "layoutId": "16ba4ada-deb4-41a8-8244-6e8c7dbd0c5e",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "52dea598-822b-4497-b4de-bee185e3c955",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#091B2A",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "Arial"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "16ba4ada-deb4-41a8-8244-6e8c7dbd0c5e",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "52dea598-822b-4497-b4de-bee185e3c955",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "52dea598-822b-4497-b4de-bee185e3c955",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/r2tcfi1o",
+      "id": "1",
+      "name": "РАССТОЯНИЕ",
+      "bbox": [
+        56,
+        28,
+        1040,
+        26
+      ],
+      "geometry": "rect",
+      "text": "РАССТОЯНИЕ",
+      "textPreview": "РАССТОЯНИЕ",
+      "resolvedFontSize": 17,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 17,
+        "typeface": "Arial",
+        "color": "#AFC4CF",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "РАССТОЯНИЕ"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "РАССТОЯНИЕ",
+          "resolvedTextStyle": {
+            "fontSize": 17,
+            "typeface": "Arial",
+            "color": "#AFC4CF",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "РАССТОЯНИЕ",
+              "fontSize": 17,
+              "typeface": "Arial",
+              "color": "#AFC4CF",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/s3md83i9",
+      "id": "2",
+      "name": "Дальше — больше звёзд в пикселе и слабее SBF",
+      "bbox": [
+        56,
+        72,
+        1168,
+        112
+      ],
+      "geometry": "rect",
+      "text": "Дальше — больше звёзд в пикселе и слабее SBF",
+      "textPreview": "Дальше — больше звёзд в пикселе и слабее SBF",
+      "resolvedFontSize": 44,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 44,
+        "typeface": "Arial",
+        "color": "#FFFFFF",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Дальше — больше звёзд в пикселе и слабее SBF"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Дальше — больше звёзд в пикселе и слабее SBF",
+          "resolvedTextStyle": {
+            "fontSize": 44,
+            "typeface": "Arial",
+            "color": "#FFFFFF",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Дальше — больше звёзд в пикселе и слабее SBF",
+              "fontSize": 44,
+              "typeface": "Arial",
+              "color": "#FFFFFF",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/t4vuh8ju",
+      "id": "3",
+      "name": "05",
+      "bbox": [
+        1168,
+        681,
+        56,
+        22
+      ],
+      "geometry": "rect",
+      "text": "05",
+      "textPreview": "05",
+      "resolvedFontSize": 17,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 17,
+        "typeface": "Arial",
+        "color": "#AFC4CF",
+        "alignment": "right",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "05"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "05",
+          "resolvedTextStyle": {
+            "fontSize": 17,
+            "typeface": "Arial",
+            "color": "#AFC4CF",
+            "alignment": "right"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "05",
+              "fontSize": 17,
+              "typeface": "Arial",
+              "color": "#AFC4CF",
+              "alignment": "right"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/zmdo7u5w",
+      "id": "4",
+      "bbox": [
+        56,
+        191,
+        430,
+        393
+      ],
+      "alt": "jensen_m32.png",
+      "contentType": "image/png",
+      "imageFit": "cover",
+      "asset": {
+        "assetId": "fbd58099-ea15-4fb6-922e-af8629f7c351",
+        "contentType": "image/png",
+        "byteLength": 371174
+      }
+    },
+    {
+      "order": 5,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/yl47ep4b",
+      "id": "5",
+      "bbox": [
+        511,
+        191,
+        430,
+        393
+      ],
+      "alt": "jensen_ngc7768.png",
+      "contentType": "image/png",
+      "imageFit": "cover",
+      "asset": {
+        "assetId": "8f0c9268-5fc1-4d07-a9ad-395f75e43abe",
+        "contentType": "image/png",
+        "byteLength": 177548
+      }
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/g7mdcni5",
+      "id": "6",
+      "name": "M32 · 0,77 Мпк",
+      "bbox": [
+        56,
+        592,
+        430,
+        42
+      ],
+      "geometry": "rect",
+      "text": "M32 · 0,77 Мпк",
+      "textPreview": "M32 · 0,77 Мпк",
+      "resolvedFontSize": 29,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 29,
+        "typeface": "Arial",
+        "color": "#FFFFFF",
+        "bold": true,
+        "alignment": "center",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "M32 · 0,77 Мпк"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "M32 · 0,77 Мпк",
+          "resolvedTextStyle": {
+            "fontSize": 29,
+            "typeface": "Arial",
+            "color": "#FFFFFF",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "M32 · 0,77 Мпк",
+              "fontSize": 29,
+              "typeface": "Arial",
+              "color": "#FFFFFF",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/18vulsjq",
+      "id": "7",
+      "name": "NGC 7768 · 120 Мпк",
+      "bbox": [
+        511,
+        592,
+        430,
+        42
+      ],
+      "geometry": "rect",
+      "text": "NGC 7768 · 120 Мпк",
+      "textPreview": "NGC 7768 · 120 Мпк",
+      "resolvedFontSize": 29,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 29,
+        "typeface": "Arial",
+        "color": "#FFFFFF",
+        "bold": true,
+        "alignment": "center",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "NGC 7768 · 120 Мпк"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "NGC 7768 · 120 Мпк",
+          "resolvedTextStyle": {
+            "fontSize": 29,
+            "typeface": "Arial",
+            "color": "#FFFFFF",
+            "bold": true,
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "NGC 7768 · 120 Мпк",
+              "fontSize": 29,
+              "typeface": "Arial",
+              "color": "#FFFFFF",
+              "bold": true,
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/u90bytkv",
+      "id": "8",
+      "name": "⟨F⟩ ≈ const\n\nf̄ ∝ D⁻²",
+      "bbox": [
+        977,
+        244,
+        258,
+        193
+      ],
+      "geometry": "rect",
+      "text": "⟨F⟩ ≈ const\n\nf̄ ∝ D⁻²",
+      "textPreview": "⟨F⟩ ≈ const |  | f̄ ∝ D⁻²",
+      "resolvedFontSize": 37,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 37,
+        "typeface": "Arial",
+        "color": "#FFFFFF",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "⟨F⟩ ≈ const"
+          },
+          {
+            "index": 2,
+            "text": ""
+          },
+          {
+            "index": 3,
+            "text": "f̄ ∝ D⁻²"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "⟨F⟩ ≈ const",
+          "resolvedTextStyle": {
+            "fontSize": 37,
+            "typeface": "Arial",
+            "color": "#FFFFFF",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "⟨F⟩ ≈ const",
+              "fontSize": 37,
+              "typeface": "Arial",
+              "color": "#FFFFFF",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "f̄ ∝ D⁻²",
+          "resolvedTextStyle": {
+            "fontSize": 37,
+            "typeface": "Arial",
+            "color": "#FFFFFF",
+            "bold": true,
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "f̄ ∝ D⁻²",
+              "fontSize": 37,
+              "typeface": "Arial",
+              "color": "#FFFFFF",
+              "bold": true,
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/va9c7e1g",
+      "id": "9",
+      "name": "При одной популяции\nи фиксированном\nугловом элементе",
+      "bbox": [
+        977,
+        477,
+        258,
+        110
+      ],
+      "geometry": "rect",
+      "text": "При одной популяции\nи фиксированном\nугловом элементе",
+      "textPreview": "При одной популяции | и фиксированном | угловом элементе",
+      "resolvedFontSize": 23,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 23,
+        "typeface": "Arial",
+        "color": "#BCD0DC",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "При одной популяции"
+          },
+          {
+            "index": 2,
+            "text": "и фиксированном"
+          },
+          {
+            "index": 3,
+            "text": "угловом элементе"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "При одной популяции",
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "typeface": "Arial",
+            "color": "#BCD0DC",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "При одной популяции",
+              "fontSize": 23,
+              "typeface": "Arial",
+              "color": "#BCD0DC",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "и фиксированном",
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "typeface": "Arial",
+            "color": "#BCD0DC",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "и фиксированном",
+              "fontSize": 23,
+              "typeface": "Arial",
+              "color": "#BCD0DC",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "угловом элементе",
+          "resolvedTextStyle": {
+            "fontSize": 23,
+            "typeface": "Arial",
+            "color": "#BCD0DC",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "угловом элементе",
+              "fontSize": 23,
+              "typeface": "Arial",
+              "color": "#BCD0DC",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/76dcj2t0",
+      "id": "10",
+      "name": "Наблюдательная иллюстрация: Joseph B. Jensen, TMT Science Fo",
+      "bbox": [
+        56,
+        682,
+        1100,
+        22
+      ],
+      "geometry": "rect",
+      "text": "Наблюдательная иллюстрация: Joseph B. Jensen, TMT Science Forum (2016), слайд 9",
+      "textPreview": "Наблюдательная иллюстрация: Joseph B. Jensen, TMT Science Forum (2016), слайд 9",
+      "resolvedFontSize": 15,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 15,
+        "typeface": "Arial",
+        "color": "#AFC4CF",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Наблюдательная иллюстрация: Joseph B. Jensen, TMT Science Forum (2016), слайд 9"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Наблюдательная иллюстрация: Joseph B. Jensen, TMT Science Forum (2016), слайд 9",
+          "resolvedTextStyle": {
+            "fontSize": 15,
+            "typeface": "Arial",
+            "color": "#AFC4CF",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Наблюдательная иллюстрация: Joseph B. Jensen, TMT Science Forum (2016), слайд 9",
+              "fontSize": 15,
+              "typeface": "Arial",
+              "color": "#AFC4CF",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

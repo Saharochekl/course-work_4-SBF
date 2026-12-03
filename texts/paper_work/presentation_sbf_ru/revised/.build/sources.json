@@ -1,0 +1,196 @@
+[
+  {
+    "asset": "residual150.png",
+    "source": "materials/pasa/figures/go3055_final_working_residuals.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "residual090.png",
+    "source": "materials/pasa/figures/go3055_f090w_final_working_residuals.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "cal150.png",
+    "source": "materials/pasa/figures/go3055_f150w_article_calibration.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "linear150.png",
+    "source": "materials/pasa/figures/go3055_f150w_article_calibration_linear.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "cal090.png",
+    "source": "materials/pasa/figures/go3055_f090w_article_calibration.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "same8.png",
+    "source": "materials/pasa/figures/go3055_article_same8_three_band_color_comparison.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "loo150.png",
+    "source": "materials/pasa/figures/go3055_f150w_article_loo_recovery.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "loo090.png",
+    "source": "materials/pasa/figures/go3055_f090w_article_loo_recovery.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "measurement150.png",
+    "source": "materials/pasa/figures/go3055_f150w_article_measurement_error_budget.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "measurement090.png",
+    "source": "materials/pasa/figures/go3055_f090w_article_measurement_error_budget.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "distance150.png",
+    "source": "materials/pasa/figures/go3055_f150w_article_distance_error_budget.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "distance090.png",
+    "source": "materials/pasa/figures/go3055_f090w_article_distance_error_budget.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "psf150.png",
+    "source": "materials/pasa/figures/go3055_f150w_psf_normalization_sensitivity.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "psf090.png",
+    "source": "materials/pasa/figures/go3055_f090w_psf_normalization_sensitivity.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "hist1380.png",
+    "source": "materials/pasa/figures/ngc_1380_f150w_f090w_normalized_full_pixel_histograms.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "pk150.png",
+    "source": "materials/pasa/figures/ngc_1380_f150w_pk_fit_comparison.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "pk090.png",
+    "source": "materials/pasa/figures/ngc_1380_f090w_pk_fit_comparison.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "f160.png",
+    "source": "materials/pasa/figures/go3055_f150w_article_f160w_comparison.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "winsor.png",
+    "source": "materials/pasa/figures/go3055_f150w_f090w_article_winsorization.pdf",
+    "operation": "PDF rasterization; no scientific changes"
+  },
+  {
+    "asset": "ngc1404_150.png",
+    "source": "residual150.png",
+    "operation": "Unaltered figure-panel crop",
+    "region": {
+      "left": 2111,
+      "top": 361,
+      "width": 821,
+      "height": 924
+    }
+  },
+  {
+    "asset": "ngc1399_150.png",
+    "source": "residual150.png",
+    "operation": "Unaltered figure-panel crop",
+    "region": {
+      "left": 1129,
+      "top": 361,
+      "width": 825,
+      "height": 924
+    }
+  },
+  {
+    "asset": "ngc4374_150.png",
+    "source": "residual150.png",
+    "operation": "Unaltered figure-panel crop",
+    "region": {
+      "left": 1129,
+      "top": 1285,
+      "width": 825,
+      "height": 924
+    }
+  },
+  {
+    "asset": "hist150.png",
+    "source": "hist1380.png",
+    "operation": "Unaltered figure-panel crop",
+    "region": {
+      "left": 0,
+      "top": 172,
+      "width": 2600,
+      "height": 908
+    }
+  },
+  {
+    "asset": "pk_inner.png",
+    "source": "pk150.png",
+    "operation": "Unaltered figure-panel crop",
+    "region": {
+      "left": 0,
+      "top": 188,
+      "width": 1290,
+      "height": 1556
+    }
+  },
+  {
+    "asset": "psf_growth.png",
+    "source": "psf150.png",
+    "operation": "Unaltered figure-panel crop",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 837,
+      "height": 980
+    }
+  },
+  {
+    "asset": "same8_150_gz.png",
+    "source": "same8.png",
+    "operation": "Unaltered figure-panel crop",
+    "region": {
+      "left": 1240,
+      "top": 965,
+      "width": 1129,
+      "height": 658
+    }
+  },
+  {
+    "asset": "same8_110_gz.png",
+    "source": "same8.png",
+    "operation": "Unaltered figure-panel crop",
+    "region": {
+      "left": 1240,
+      "top": 1643,
+      "width": 1129,
+      "height": 759
+    }
+  },
+  {
+    "asset": "same8_gz_axis.png",
+    "source": "same8.png",
+    "operation": "Unaltered figure-panel crop",
+    "region": {
+      "left": 1240,
+      "top": 2283,
+      "width": 1129,
+      "height": 120
+    }
+  }
+]

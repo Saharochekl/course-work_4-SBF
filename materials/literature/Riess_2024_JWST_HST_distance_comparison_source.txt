@@ -1,0 +1,20 @@
+Reference downloaded on 2026-10-24.
+
+Riess, A. G., Scolnic, D., Anand, G. S., et al. (2024).
+JWST Validates HST Distance Measurements: Selection of Supernova Subsample
+Explains Differences in JWST Estimates of Local H0.
+The Astrophysical Journal, 977, 120.
+DOI: https://doi.org/10.3847/1538-4357/ad8c21
+Accepted manuscript: https://arxiv.org/abs/2408.11770v2
+Downloaded PDF: https://arxiv.org/pdf/2408.11770v2
+Local file: Riess_2024_JWST_HST_distance_comparison_arxiv2408.11770v2.pdf
+
+Figure 2 provides the visual reference: distance-modulus comparisons in
+the main panels and per-galaxy differences in the lower panels.
+The user's reference to a paper by Adam Riess was interpreted as a request
+for a suitable example; the precise intended paper was unspecified.
+The SBF figure uses the project's own measurements and uncertainties.
+
+The PDF is an unmodified copy of the openly accessible arXiv manuscript.
+Rights and reuse conditions remain those of the source:
+https://arxiv.org/abs/2408.11770v2
