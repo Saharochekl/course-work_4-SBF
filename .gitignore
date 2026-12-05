@@ -36,6 +36,12 @@ AGENTS.md
 /REPOSITORY_AUDIT.md
 /CODEBASE_MEMORY_SETUP.md
 /PROJECT_MEMORY.md
+*.csv.gz
+*.tar
+*.gz
+*.zip
+*.vot
+*.fits
 
 # OS metadata, build products, scratch directories and runtime state.
 .DS_Store
