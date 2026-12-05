@@ -1,0 +1,12 @@
+{
+  "band": "F090W",
+  "version": "clear-common-q32-original-window-v2",
+  "measurement_id": "2026-12-04T18:25:40.667225+00:00",
+  "reference_measurement_id": "2026-12-04T02:18:21.539761+00:00",
+  "calibrated_utc": "2026-12-04T18:26:13.803932+00:00",
+  "sha256": {
+    "galaxies": "a995b41cdf57e7f32534b781d4a9dde5d6af71f44a4b70eca75880343cb3546f",
+    "fits": "4ee28c8ec59aebadca98e29c5747e98b08ce063acd0d74d32c5c5f6a66c4499b",
+    "loo_models": "9e6488597fb31e1af8c205cd2c3e916baa19cdc66fd95c20186c132c63b50882"
+  }
+}

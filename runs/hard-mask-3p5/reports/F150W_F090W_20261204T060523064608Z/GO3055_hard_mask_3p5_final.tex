@@ -1,0 +1,58 @@
+% Standalone run report. Build with XeLaTeX from this directory.
+\documentclass[11pt,multi=sheet,border=9mm]{standalone}
+\usepackage{fontspec,graphicx,xcolor}
+\setmainfont{Arial}
+\definecolor{ink}{HTML}{20354B}
+\definecolor{slate}{HTML}{435768}
+\newenvironment{sheet}{\begin{minipage}{238mm}\setlength{\parindent}{0pt}}{\end{minipage}}
+\newcounter{folio}
+\newcommand{\heading}[2]{%
+  \stepcounter{folio}{\small\color{slate}JWST / NIRCam \quad GO-3055 \hfill
+  SBF \enspace$\cdot$\enspace маска $3{,}5\sigma$}\par\vspace{2mm}
+  {\color{ink}\hrule height .6pt}\vspace{3mm}
+  {\color{ink}\Large\bfseries #1.\enspace #2\par}\vspace{4mm}}
+\newcommand{\finish}{\par\vspace{3mm}{\small\color{slate}\hfill\thefolio\,/\,28}\par}
+\newcommand{\fig}[4]{\begin{sheet}\heading{Рисунок #1}{#2}%
+  {\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{#3}\par}%
+  \if\relax\detokenize{#4}\relax\else\vspace{2mm}{\color{slate}#4\par}\fi
+  \finish\end{sheet}}
+\newcommand{\mainfig}[3]{\fig{#1}{#2}{figures/Fig#3.pdf}{}}
+\newcommand{\budget}[3]{\fig{#1}{#2}{../../publication_budgets/Fig#3.pdf}%
+  {В каждой паре верхняя красная подпись соответствует жёсткой маске, нижняя синяя~--- винзоризации. Цвета сегментов обозначают источники погрешности.}}
+\newcommand{\tbl}[4]{\begin{sheet}\heading{Таблица #1}{#2}
+  #3\par\vspace{6mm}
+  {\renewcommand{\arraystretch}{1.36}\setlength{\tabcolsep}{6pt}%
+  \centering\resizebox{\linewidth}{!}{\input{tables/Table#1.tex}}\par}\vspace{5mm}
+  {\color{slate}#4\par}\finish\end{sheet}}
+\begin{document}
+\mainfig{1}{F150W: изображения колец перед преобразованием Фурье}{01}
+\mainfig{2}{F150W: калибровка с постоянной абсолютной величиной}{02}
+\mainfig{3}{F150W: линейная калибровка по цвету}{03}
+\mainfig{4}{Калибровка по цветам JWST и оптической фотометрии}{04}
+\mainfig{5}{Проверка расстояний по TRGB для F150W и F090W}{05}
+\mainfig{6}{F150W: остатки перекрёстной проверки}{06}
+\budget{7}{F150W: вклады в погрешность измерения SBF}{07}
+\budget{8}{F150W: вклады в погрешность модуля расстояния}{08}
+\mainfig{9}{F090W: изображения колец перед преобразованием Фурье}{09}
+\mainfig{10}{F090W: линейная калибровка по цвету}{10}
+\mainfig{11}{F090W: сравнение модулей расстояния SBF и TRGB}{11}
+\mainfig{12}{F090W: остатки перекрёстной проверки}{12}
+\budget{13}{F090W: вклады в погрешность измерения SBF}{13}
+\budget{14}{F090W: вклады в погрешность модуля расстояния}{14}
+\mainfig{A1}{F150W: проверка моделей PSF}{A1}
+\mainfig{A2}{F090W: проверка моделей PSF}{A2}
+\mainfig{A3}{Изменение флуктуационной величины и доля пикселей за порогом}{A3}
+\mainfig{A4}{F150W: распределение остатков в NGC 3379}{A4}
+\mainfig{A5}{F150W: распределение остатков в NGC 1380}{A5}
+\mainfig{A6}{F150W: распределение остатков в NGC 4486}{A6}
+\mainfig{A7}{F150W: спектры мощности во внутреннем и внешнем кольцах}{A7}
+\mainfig{A8}{F090W: спектры мощности во внутреннем и внешнем кольцах}{A8}
+\mainfig{A9}{Восстановление амплитуды и ошибка флуктуационной величины}{A9}
+\mainfig{B1}{Сопоставление F150W и F160W}{B1}
+\mainfig{B2}{Сопоставление F090W и F160W}{B2}
+\mainfig{B3}{Сопоставление F090W и F150W}{B3}
+\tbl{10}{Расстояния до галактик}{Расстояние $D\pm\sigma_D$, Мпк.}%
+  {F090W 3.5s и F150W 3.5s: жёсткая маска $3{,}5\sigma$. F090W и F150W: винзоризация. В четырёх столбцах JWST приведены полные погрешности $1\sigma$ с учётом общей шкалы TRGB.}
+\tbl{11}{Модули расстояния до галактик}{Модуль расстояния $\mu\pm\sigma_\mu$, mag.}%
+  {F090W 3.5s и F150W 3.5s: жёсткая маска $3{,}5\sigma$. F090W и F150W: винзоризация. В четырёх столбцах JWST приведены полные погрешности $1\sigma$ с учётом общей шкалы TRGB.}
+\end{document}

@@ -1,0 +1,101 @@
+\documentclass[11pt,multi=sheet,border=8mm]{standalone}
+\usepackage{fontspec,graphicx,xcolor}
+\setmainfont{Arial}
+\definecolor{ink}{HTML}{20354B}
+\definecolor{slate}{HTML}{435768}
+\newenvironment{sheet}{\begin{minipage}{256mm}\setlength{\parindent}{0pt}}{\end{minipage}}
+\newcounter{folio}
+\newcommand{\heading}[2]{%
+  \stepcounter{folio}{\small\color{slate}JWST / NIRCam \quad GO-3055 \hfill F150W + F090W}\par\vspace{2mm}
+  {\color{ink}\hrule height .6pt}\vspace{3mm}
+  {\color{ink}\Large\bfseries #1.\enspace #2\par}\vspace{3mm}}
+\newcommand{\foot}[1]{\par\vspace{3mm}{\small\color{slate}#1\hfill\thefolio\,/\,28}\par}
+\begin{document}
+
+\begin{sheet}\heading{Рисунок 1}{F150W: остатки во внутренних и внешних кольцах}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/Fig01.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок 2}{F150W: постоянная калибровка}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/Fig02.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок 3}{F150W: линейная зависимость от цвета}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/Fig03.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок 4}{Цветовые зависимости для восьми общих галактик}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/Fig04.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок 5}{Сопоставление расстояний SBF и TRGB}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/Fig05.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок 6}{F150W: индивидуальные остатки калибровки LOO}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/Fig06.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок 7}{F150W: погрешность видимой SBF-величины}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/Fig07.pdf}\par}
+\foot{Цвет подписи NGC обозначает режим обработки; цвет сегмента обозначает источник погрешности.}\end{sheet}
+\begin{sheet}\heading{Рисунок 8}{F150W: погрешность модуля расстояния}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/Fig08.pdf}\par}
+\foot{Цвет подписи NGC обозначает режим обработки; цвет сегмента обозначает источник погрешности.}\end{sheet}
+\begin{sheet}\heading{Рисунок 9}{F090W: остатки во внутренних и внешних кольцах}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/Fig09.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок 10}{F090W: линейная калибровка по цвету}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/Fig10.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок 11}{F090W: сопоставление расстояний SBF и TRGB}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/Fig11.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок 12}{F090W: индивидуальные остатки калибровки LOO}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/Fig12.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок 13}{F090W: погрешность видимой SBF-величины}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/Fig13.pdf}\par}
+\foot{Цвет подписи NGC обозначает режим обработки; цвет сегмента обозначает источник погрешности.}\end{sheet}
+\begin{sheet}\heading{Рисунок 14}{F090W: погрешность модуля расстояния}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/Fig14.pdf}\par}
+\foot{Цвет подписи NGC обозначает режим обработки; цвет сегмента обозначает источник погрешности.}\end{sheet}
+\begin{sheet}\heading{Рисунок A1}{F150W: чувствительность измерений к PSF}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/FigA1.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок A2}{F090W: чувствительность измерений к PSF}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/FigA2.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок A3}{Изменение SBF-величины при обработке хвостов}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/FigA3.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок A4}{NGC 3379: распределение нормированных остатков}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/FigA4.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок A5}{NGC 1380: распределение нормированных остатков}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/FigA5.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок A6}{NGC 4486: распределение нормированных остатков}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/FigA6.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок A7}{NGC 1380: спектры мощности F150W}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/FigA7.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок A8}{NGC 1380: спектры мощности F090W}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/FigA8.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок A9}{Проверка нормировки FFT на синтетических данных}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/FigA9.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок B1}{Сравнение F150W и HST F160W}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/FigB1.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок B2}{Сравнение F090W и HST F160W}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/FigB2.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Рисунок B3}{Сопоставление F090W и F150W}
+{\centering\includegraphics[width=\linewidth,height=321mm,keepaspectratio]{figures/FigB3.pdf}\par}
+\foot{\textcolor{black}{Чёрный}: исходные значения (clear). \quad \textcolor{red}{Красный}: маска $3{,}5\sigma$. \quad \textcolor{blue}{Синий}: винзоризация.}\end{sheet}
+\begin{sheet}\heading{Таблица 10}{Расстояния до галактик}
+Расстояние $D\pm\sigma_D$, Мпк.\par\vspace{5mm}
+{\centering\renewcommand{\arraystretch}{1.40}\setlength{\tabcolsep}{4pt}\resizebox{\linewidth}{!}{\input{tables/Table10.tex}}\par}\vspace{4mm}
+\foot{В каждом фильтре слева направо: винзоризация, жёсткая маска $3{,}5\sigma$, исходные значения (clear). Погрешности $1\sigma$ для JWST включают общую шкалу TRGB.}\end{sheet}
+\begin{sheet}\heading{Таблица 11}{Модули расстояния до галактик}
+Модуль расстояния $\mu\pm\sigma_\mu$, mag.\par\vspace{5mm}
+{\centering\renewcommand{\arraystretch}{1.40}\setlength{\tabcolsep}{4pt}\resizebox{\linewidth}{!}{\input{tables/Table11.tex}}\par}\vspace{4mm}
+\foot{В каждом фильтре слева направо: винзоризация, жёсткая маска $3{,}5\sigma$, исходные значения (clear). Погрешности $1\sigma$ для JWST включают общую шкалу TRGB.}\end{sheet}
+\end{document}

@@ -1,0 +1,12 @@
+{
+  "band": "F150W",
+  "version": "clear-common-q32-original-window-v2",
+  "measurement_id": "2026-12-04T18:25:40.670772+00:00",
+  "reference_measurement_id": "2026-12-04T01:18:29.457427+00:00",
+  "calibrated_utc": "2026-12-04T18:26:54.807361+00:00",
+  "sha256": {
+    "galaxies": "37965df051affb2e46afdec2844b1848e4c32736f022571b069e6e09a9578555",
+    "fits": "efe830fc260ac8081fd95a2e1caee9d336af67f4a7f346cba69169150497d342",
+    "loo_models": "191a9cae81b804f325ea386520f5e3c6e59661ad9b8f36df61beb60b37a07fb6"
+  }
+}

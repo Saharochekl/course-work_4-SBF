@@ -3,6 +3,24 @@
 F150W and F090W measurements for 14 nearby galaxies, with manuscripts and frozen
 analysis products. [Russian version](Readme_RUS.md).
 
+## Adopted manuscript results and clipping experiments
+
+The manuscript adopts the **3.5σ hard mask** for all 14 galaxies in F150W
+and F090W. Pixels whose normalized residual falls outside the thresholds
+are excluded from the annular power spectrum. The adopted columns in
+[Table 10 (distances, Mpc)](runs/clear-comparison/jobs/20261204T182519989878Z/report/tables/Table10.csv)
+and [Table 11 (distance moduli, mag)](runs/clear-comparison/jobs/20261204T182519989878Z/report/tables/Table11.csv)
+are **`F150W 3.5s` and `F090W 3.5s`**. Winsorization and `clear` are comparison cases.
+
+- [Three-treatment report: 26 figures and both final tables](runs/clear-comparison/jobs/20261204T182519989878Z/report/GO3055_clear_comparison.pdf).
+  [First experiment: winsorization and hard masking](runs/hard-mask-3p5/reports/F150W_F090W_20261204T060523064608Z/GO3055_hard_mask_3p5_final.pdf).
+- [F150W](runs/clear-comparison/jobs/20261204T182519989878Z/F150W/) and [F090W](runs/clear-comparison/jobs/20261204T182519989878Z/F090W/):
+  select `branch=new` in `galaxies.csv` for the adopted measurements and leave-one-out distances.
+  In `fits.csv`, select `branch=new` and `adopted=True` for the calibration
+  (constant for F150W, linear in colour for F090W).
+- [Hard-mask workflow](code/hardmask/README.md) and [three-treatment workflow](code/hardmask/README_clear.md).
+  The [archived results](runs/clear-comparison/jobs/20261204T182519989878Z/) correspond to run `20261204T182519989878Z` on branch `hard-mask-3p5`.
+
 ## Release layout
 
 ```text
@@ -14,13 +32,14 @@ code/
   requirements.txt       tested direct package versions
   legacy/                previous processor, notebooks, analysis and plotting
 data/                    manifests, metadata, images and PSF reference data
-materials/baseline/      frozen manuscript tables and selected validation products
+materials/baseline/      reference tables for the earlier processing
+runs/                    processing results and clipping experiments
 texts/                   manuscripts and their publication figures
 Readme.md
 Readme_RUS.md
 ```
 
-Processing creates `runs/release/`; generated runs are ignored by Git.
+Processing writes to `runs/release/`. Clipping experiments are stored under `runs/`.
 Existing local `runs/F150W` and `runs/F090W` are untouched. No filesystem aliases
 are used. The processor needs only code, prepared data and its environment,
 not legacy, manuscripts or old runs.
@@ -83,10 +102,9 @@ rebuilt. Changed inputs require an explicit rebuild or a new output directory.
 E(k) caches compare actual masks, PSFs and settings, without hash-named markers.
 Historical per-galaxy exports formerly under data are in legacy/data_exports.
 
-The processor measures **apparent SBF magnitudes**, not new calibrated distances.
-Calibration and publication plotting are archived in `legacy/`; manuscript
-results are frozen in `materials/baseline/`. A new run never silently replaces
-the article's measurements.
+The release processor, `code/jwst_sbf.py`, measures **apparent SBF magnitudes**.
+Reference tables for the earlier processing are frozen in `materials/baseline/`.
+Tables 10 and 11 above give the calibrated distances for the adopted treatment.
 
 ## Processing modules
 
@@ -102,7 +120,7 @@ the article's measurements.
 | `image_color.py` | WCS/PSF-matched annular colour |
 | `spectra.py`, `spectrum_math.py` | Normalization, FFT, fits, error propagation |
 
-The retained recipe uses 8.2–16.4 and 16.4–32.8 arcsec annuli, global
+The `code/jwst_sbf.py` recipe uses 8.2–16.4 and 16.4–32.8 arcsec annuli, global
 3.5-sigma winsorization **after** division by the square root of the model,
 129-pixel PSFs, 64 expectation realizations and a primary fit interval of
 0.04–0.25 cycles/pixel. Numerical constants have explanatory comments.

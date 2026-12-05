@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-04T02:18:21.539761+00:00",
+  "band": "F090W",
+  "targets": [
+    "NGC 1380",
+    "NGC 1399",
+    "NGC 1404",
+    "NGC 1549",
+    "NGC 3379",
+    "NGC 4374",
+    "NGC 4406",
+    "NGC 4472",
+    "NGC 4486",
+    "NGC 4552",
+    "NGC 4621",
+    "NGC 4636",
+    "NGC 4649",
+    "NGC 4697"
+  ],
+  "archive": "/Volumes/saharochek/Science_work/runs",
+  "rule": "Q within c ± 3.5 s, inclusive",
+  "mode": "old+new",
+  "workers": 1
+}

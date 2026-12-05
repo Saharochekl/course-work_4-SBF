@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-04T18:25:40.667225+00:00",
+  "version": "clear-common-q32-original-window-v2",
+  "band": "F090W",
+  "targets": [
+    "NGC 1380",
+    "NGC 1399",
+    "NGC 1404",
+    "NGC 1549",
+    "NGC 3379",
+    "NGC 4374",
+    "NGC 4406",
+    "NGC 4472",
+    "NGC 4486",
+    "NGC 4552",
+    "NGC 4621",
+    "NGC 4636",
+    "NGC 4649",
+    "NGC 4697"
+  ],
+  "mode": "old+new+clear",
+  "archive": "/Users/zuha/Desktop/FKI/science_works/SBF_new-gen/materials/article_archive/prior_project_snapshot/runs",
+  "reference_state": {
+    "band": "F090W",
+    "reference": "/Users/zuha/Desktop/FKI/4 \u043a\u0443\u0440\u0441 2025-2026/course_work-SBF/runs/hard-mask-3p5/F090W",
+    "measurement_id": "2026-12-04T02:18:21.539761+00:00",
+    "calibrated_utc": "2026-12-04T06:05:21.539628+00:00",
+    "reference_hashes": {
+      "rings.csv": "9313a1173cff8a537d08fc576e899cf877e204291af6b2c012bb6dd197ea0d3d",
+      "frequency_windows.csv": "65b051acf8c01936a425bbfb73ccc5c57c85c25433f520777cfe81286546b095",
+      "psf_fits.csv": "c9f2319a9487ed5d4d503032fbb143de1729d435752bb754bdbfa4986170b19c",
+      "spectra.csv": "36f0ff54135d52f1ef93edf835114698456b340ae09777ac9a12c2e54acfd2a4",
+      "galaxies.csv": "df8894791af44b1cd36bbd25f3fe005625a798298b8efceede8953769ca4af94",
+      "fits.csv": "47cde0a6d3c3af12f2b2b363fc2b3f78dc0269078d12a43606857aa2e6bdc881",
+      "loo_models.csv": "bb80820693d42da35ab982160109fad1f9b23589136d37847289dbeed2b2557b",
+      "calibration_closure.csv": "c1541ba5ed66ab814fd4b4c97cad3ffc87e7b576167f09802533b7e78fce7faf",
+      "measured.json": "2b63ab3c837f358015e1d38119a239bb334422fecb7540f0b1e5b545c4c264b8",
+      "calibrated.json": "9201268fa32d5f8e3a9c31aec97891e8fc6e6893d0e180232761e3eaebe4b301"
+    }
+  },
+  "rule": "clear: common pre-threshold Q32 on original annulus; float64 FFT, archived E(k) and P_r",
+  "archive_closure": "Independent archival Q64 no_winsor and science Q32-Q64 audit; 28 annuli x 3 frequency windows",
+  "workers": 1,
+  "sha256": {
+    "rings": "10b424b0acc405a645e286debeb69470e03ace3ce995422173118249ad2d8a5a",
+    "frequency_windows": "c3dc550bf3a0fe76d0fdadd8e32a5582c250f5367c4f1cba84fd8d43250dea3e",
+    "psf_fits": "fbac1b39b74a70ce8b7e3d41f1451aad6c762620aa04fc5207524a92e7389f31",
+    "spectra": "711c5d3a813cd34cdba239c745e73f13e7f8b02dcf02bac3e9af3a28f7e40eb4",
+    "clear_archive_closure": "cecee0d4536f3f5ab5858220ec8f311a151e0a00166c11fd20efdf2a53e81239"
+  }
+}

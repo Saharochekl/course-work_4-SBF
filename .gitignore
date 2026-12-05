@@ -1,97 +1,64 @@
+# FITS images, including compressed and incomplete downloads.
+*.[fF][iI][tT][sS]
+*.[fF][iI][tT]
+*.[fF][tT][sS]
+*.[fF][iI][tT][sS].gz
+*.[fF][iI][tT][sS].fz
+*.[fF][iI][tT][sS].interrupted
+*.[fF][iI][tT][sS].part
+*.[fF][iI][tT].gz
+*.[fF][iI][tT].fz
+*.[fF][iI][tT].interrupted
+*.[fF][iI][tT].part
+*.[fF][tT][sS].gz
+*.[fF][tT][sS].fz
+*.[fF][tT][sS].interrupted
+*.[fF][tT][sS].part
+
+# Local Python, plotting and development tools.
+/astro_env/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.matplotlib/
+.mpl/
+.cache/
+.runtime_cache/
+.codebase-memory/
+.cbmignore
+*.code-workspace
+AGENTS.md
+/CLEANUP_CANDIDATES.md
+/REVIEW_CHANGES.md
+/REVIEW_FINDINGS.md
+/REPOSITORY_AUDIT.md
+/CODEBASE_MEMORY_SETUP.md
+/PROJECT_MEMORY.md
+
+# OS metadata, build products, scratch directories and runtime state.
+.DS_Store
+build/
+.build/
+/tmp/
+/trash/
 *.a
 *.o
-*.csv.gz
-*.tar
-*.gz
-*.zip
-*.vot
-*.fits
 *.toc
 *.out
 *.log
 *.aux
 *.fdb_latexmk
 *.fls
-.venv
-*.seq
-__pycache__/
-*.pyc
-*.code-workspace
-runs/**/cache/
-runs/.runtime_cache/
-.codebase-memory/
-astro_env/
+*.synctex.gz
+*.sqlite-wal
+*.sqlite-shm
+.pipeline.lock
+.launch.lock
+/data/.download_go3055_go7763.lock
 
-.cbmignore
-
-AGENTS.md
-CLEANUP_CANDIDATES.md
-CODEBASE_MEMORY_SETUP.md
-PROJECT_MEMORY.md
-REPOSITORY_AUDIT.md
-REVIEW_CHANGES.md
-REVIEW_FINDINGS.md
-
-# Local environment, inspection artifacts and cleanup quarantine.
-# /trash/ is optional temporary quarantine; its previous contents were deleted.
-/trash/
-/tmp/
-.DS_Store
-.ipynb_checkpoints/
-.matplotlib/
-*.fits.interrupted
-
-
-# Archived campaigns stay local; do not re-add old databases/products at new paths.
-/runs/legacy/
-
-# Personal notes stay on disk, not in the source release.
-
-
-# Local-only documents and third-party references, not public release assets.
-# Keep article figures under texts/**/materials tracked; this rule is root-only.
+# Local-only signed and third-party documents (existing privacy exclusions).
 /texts/course_work/Referee_report_MSU_diplomae_signed.pdf
 /texts/report_work/sbf_scientific_project_report_signed.pdf
 /texts/Келдышевские-чтения/AndreevMI/
-
-# Keep former archive/output locations ignored if old tooling recreates them.
-# Historical experiments were removed; no compatibility links are required.
-/code/analysis/
-/runs/diagnostics
-
-# Rebuildable document/inspection outputs; publication figures are kept above.
-**/build/
-/output/
-
-# Downloaded images, per-target intermediate products and machine state.
-# Small curated metadata and analysis tables remain tracked.
-/data/wss_opd/
-/data/stpsf-data/
-/data/.download_go3055_go7763.lock
-/data/download_*.json
-/data/download_*.txt
-/runs/**/products/
-/runs/**/batch/
-/runs/**/campaign/
-/runs/**/figures/
-*.sqlite
-*.sqlite-wal
-*.sqlite-shm
-
-# Runtime caches are outside the two science campaigns.
-/.cache/
-# Keep the same F090W exclusion after the directory move.
-/runs/F090W/
-
-# Release: runtime products remain local; frozen article tables are in materials/.
-/runs/
-/docs/
-/requirements.txt
-/materials/baseline/**/build/
-/code/.pytest_cache/
-/data/NGC */
-
-# Root notes and local tooling are not part of the public release.
-/*.md
-!/Readme.md
-!/Readme_RUS.md

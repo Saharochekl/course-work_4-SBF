@@ -1,0 +1,82 @@
+{
+  "complete": true,
+  "bands": [
+    "F150W",
+    "F090W"
+  ],
+  "branches": [
+    "old",
+    "new",
+    "clear"
+  ],
+  "figures": [
+    "Fig01",
+    "Fig02",
+    "Fig03",
+    "Fig04",
+    "Fig05",
+    "Fig06",
+    "Fig07",
+    "Fig08",
+    "Fig09",
+    "Fig10",
+    "Fig11",
+    "Fig12",
+    "Fig13",
+    "Fig14",
+    "FigA1",
+    "FigA2",
+    "FigA3",
+    "FigA4",
+    "FigA5",
+    "FigA6",
+    "FigA7",
+    "FigA8",
+    "FigA9",
+    "FigB1",
+    "FigB2",
+    "FigB3"
+  ],
+  "tables": [
+    10,
+    11
+  ],
+  "runs": {
+    "F150W": {
+      "band": "F150W",
+      "version": "clear-common-q32-original-window-v2",
+      "measurement_id": "2026-12-04T18:25:40.670772+00:00",
+      "reference_measurement_id": "2026-12-04T01:18:29.457427+00:00",
+      "calibrated_utc": "2026-12-04T18:26:54.807361+00:00",
+      "sha256": {
+        "galaxies": "37965df051affb2e46afdec2844b1848e4c32736f022571b069e6e09a9578555",
+        "fits": "efe830fc260ac8081fd95a2e1caee9d336af67f4a7f346cba69169150497d342",
+        "loo_models": "191a9cae81b804f325ea386520f5e3c6e59661ad9b8f36df61beb60b37a07fb6"
+      }
+    },
+    "F090W": {
+      "band": "F090W",
+      "version": "clear-common-q32-original-window-v2",
+      "measurement_id": "2026-12-04T18:25:40.667225+00:00",
+      "reference_measurement_id": "2026-12-04T02:18:21.539761+00:00",
+      "calibrated_utc": "2026-12-04T18:26:13.803932+00:00",
+      "sha256": {
+        "galaxies": "a995b41cdf57e7f32534b781d4a9dde5d6af71f44a4b70eca75880343cb3546f",
+        "fits": "4ee28c8ec59aebadca98e29c5747e98b08ce063acd0d74d32c5c5f6a66c4499b",
+        "loo_models": "9e6488597fb31e1af8c205cd2c3e916baa19cdc66fd95c20186c132c63b50882"
+      }
+    }
+  },
+  "reference_runs": {
+    "F150W": {
+      "band": "F150W",
+      "measurement_id": "2026-12-04T01:18:29.457427+00:00",
+      "calibrated_utc": "2026-12-04T01:20:55.085975+00:00"
+    },
+    "F090W": {
+      "band": "F090W",
+      "measurement_id": "2026-12-04T02:18:21.539761+00:00",
+      "calibrated_utc": "2026-12-04T06:05:21.539628+00:00"
+    }
+  }
+}

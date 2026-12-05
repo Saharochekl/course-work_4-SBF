@@ -1,0 +1,53 @@
+{
+  "path": "/Users/zuha/Desktop/FKI/4 курс 2025-2026/course_work-SBF/runs/hard-mask-3p5/reports/F150W_F090W_20261204T060523064608Z",
+  "bands": [
+    "F150W",
+    "F090W"
+  ],
+  "complete": true,
+  "figures": [
+    "Fig01",
+    "Fig02",
+    "Fig03",
+    "Fig04",
+    "Fig05",
+    "Fig06",
+    "Fig07",
+    "Fig08",
+    "Fig09",
+    "Fig10",
+    "Fig11",
+    "Fig12",
+    "Fig13",
+    "Fig14",
+    "FigA1",
+    "FigA2",
+    "FigA3",
+    "FigA4",
+    "FigA5",
+    "FigA6",
+    "FigA7",
+    "FigA8",
+    "FigA9",
+    "FigB1",
+    "FigB2",
+    "FigB3"
+  ],
+  "tables": [
+    10,
+    11
+  ],
+  "generated_utc": "20261204T060523064608Z",
+  "runs": {
+    "F150W": {
+      "band": "F150W",
+      "measurement_id": "2026-12-04T01:18:29.457427+00:00",
+      "calibrated_utc": "2026-12-04T01:20:55.085975+00:00"
+    },
+    "F090W": {
+      "band": "F090W",
+      "measurement_id": "2026-12-04T02:18:21.539761+00:00",
+      "calibrated_utc": "2026-12-04T06:05:21.539628+00:00"
+    }
+  }
+}

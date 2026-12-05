@@ -1,0 +1,11 @@
+field,maximum_absolute_difference,tolerance,passed
+mbar0,1.4210854715202004e-14,5e-06,True
+mbar_internal_err,9.236499336207071e-09,5e-06,True
+color,6.661338147750939e-16,5e-06,True
+Mbar_err,8.26809098963821e-09,5e-06,True
+mu,6.799929508360947e-10,0.0001,True
+mu_err,3.7110521738936697e-09,0.0005,True
+mu_validation_err,3.987442598329949e-09,0.0005,True
+fit.a,4.829954214358168e-10,0.0001,True
+fit.b,1.306963447189613e-07,0.002,True
+fit.sigma_int,1.596761681210701e-09,0.0001,True
