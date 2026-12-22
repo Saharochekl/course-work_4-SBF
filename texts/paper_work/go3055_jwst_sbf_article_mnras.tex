@@ -10,6 +10,12 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+
+% The first argument records the original review number.
+\newcommand{\DeletedEdit}[2]{{\color{red}\hypersetup{citecolor=red,linkcolor=red}\sout{#2}}}
+\newcommand{\AcceptedEdit}[2]{{\color{red}\hypersetup{citecolor=red,linkcolor=red}#2}}
 \hyphenation{MNRAS}
 
 % The archive supplies the same five PDF figures alongside the manuscript.
@@ -78,9 +84,12 @@ galaxies: elliptical and lenticular, cD -- distance scale -- infrared: galaxies
 
 \section{Introduction}
 
-Two galaxies at the same distance can have different recession
-velocities. In a cluster, the orbital velocities of the member galaxies
-can account for much of the observed spread in redshift. Measuring
+Hubble--Lema\^itre law \citep{Hubble1929,Lemaitre1927} explains the
+linear relation between a distance to a galaxy and its line of sight
+recession velocity that is caused by the expanding Universe. However,
+due to the influence of gravity, notably from galaxy groups and clusters
+in nearby Universe, the line of sight velocities can be significantly
+offset from the naive prediction. Measuring
 each distance independently of redshift lets us resolve the cluster
 along the line of sight and estimate the motion of its members
 relative to the cosmic expansion \citep{Mei2007,Tully2023}.
@@ -92,17 +101,18 @@ Cepheid variables provide such a reference in star-forming galaxies
 \citep{Riess2022}. In the haloes of early-type galaxies we use
 the tip of the red giant branch (TRGB), the sharp edge in the
 luminosity function of red giants at the onset of core helium burning
-\citep{Jang2021,Anand2024}. At the distance of Virgo \citep{Anand2025}, a
+\citep{Lee1993,Jang2021,Anand2024}. At the distance of Virgo \citep{Anand2025}, a
 difference of 0.1 mag in distance modulus corresponds to about
-0.75 Mpc along the line of sight.
+0.75 Mpc along the line of sight\AcceptedEdit{1}{, or $\approx 48{,}4\%$
+of the virial radius of the Virgo A subcluster \citep{Ferrarese2012}.}
 Resolving the depth of the cluster calls for distances of this
 precision or better.
 
 The surface brightness fluctuation (SBF) method measures distances
-from the combined light of stars within each resolution element
+from the variance in combined stellar light within each resolution element
 \citep{TonrySchneider1988}. In an old population, a few luminous
-red giants and asymptotic giant branch stars contribute much of the
-near-infrared variance. Their numbers vary from one resolution
+red giants or asymptotic giant branch stars contribute much of the
+near-infrared luminosity. Their numbers vary from one resolution
 element to the next, giving a galaxy image its grainy appearance
 \citep{Jensen2003,Cervino2008}. At a greater distance each element
 samples more stars, and the fractional fluctuations decrease.
@@ -116,17 +126,19 @@ luminosity-weighted mean flux, which also scales as the inverse
 square of distance. Its magnitude is the apparent fluctuation
 magnitude $\mbar$. Subtracting the absolute fluctuation magnitude
 $\Mbar$ gives the distance modulus \citep{TonrySchneider1988}.
-The relative abundance of bright giants varies with age and
-metallicity. We use the integrated colour of the galaxy to test
+However, the relative abundance of bright giants varies with age and
+metallicity. We use the integrated colour of the galaxy
+to account for this dependence and test
 how well we can predict $\Mbar$ in each filter \citep{Jensen2015}.
 
 The TRGB and SBF measurements probe different parts of a galaxy.
-The James Webb Space Telescope (JWST) resolves the upper red giant
-branch in the halo and records the fluctuations in the bright inner
-regions in the same set of images. Geometric distances to eclipsing
-binaries in the Magellanic Clouds and to the water masers in NGC~4258
+The James Webb Space Telescope (JWST) can resolve individual
+luminous red giant branch stars in the halo and outer bulge, and map
+the fluctuations in the inner regions in the same set of images. Geometric distances to eclipsing
+binaries in the Magellanic Clouds \citep{Pietrzynski2019}
+and to the water masers in NGC~4258
 provide two routes to a TRGB zero point
-\citep{Pietrzynski2019,Reid2019,Hoyt2023}. We use the NGC~4258
+\citep{Reid2019,Hoyt2023}. We use the NGC~4258
 scale adopted by the TRGB--SBF project
 \citep{AnandFornax2024,Anand2025}.
 
@@ -135,10 +147,11 @@ TRGB distances for Virgo and Fornax to calibrate SBF measurements
 in the F110W filter of the Hubble Space Telescope (HST).
 \citet{Chazov2026}, hereafter \citetalias{Chazov2026}, give
 individual TRGB distances for the galaxies in JWST General Observer
-programme 3055 (GO-3055). We can therefore account for the depth
-of each cluster when calibrating SBF.
+programme 3055 (GO-3055). \AcceptedEdit{2}{Using individual TRGB distances
+allows us to account for galaxy-to-galaxy distance differences within
+each cluster when calibrating SBF.}
 
-A first analysis of GO-3055 used 12 galaxies to calibrate F150W
+A first probe analysis of GO-3055 used 12 galaxies to calibrate F150W
 and compared five distances with HST F160W \citep{Bukanov2026}.
 Here we measure SBF in 14 early-type galaxies with the JWST Near
 Infrared Camera (NIRCam) in F090W and F150W
@@ -149,8 +162,13 @@ We fit constant and linear relations between $\Mbar$ and colour
 to test how much a colour term improves the distances. In each
 leave-one-out (LOO) trial we calibrate SBF on 13 galaxies, predict
 the distance of the fourteenth and compare it with its TRGB distance.
-The accompanying \emph{Technical notes} give the derivations and
-sensitivity tests for the earlier reduction.
+
+\AcceptedEdit{3}{Our aim is to establish empirical SBF calibrations in
+F090W and F150W, quantify the contribution of stellar population effects
+by colour deltas to the distance uncertainty, and determine the precision
+achievable with JWST imaging. We also investigate whether the
+shorter-wavelength F090W band could provide competitive distance
+measurements despite its intrinsically fainter fluctuations.}
 
 \section{Data and common measurement method}
 \label{sec:method}
@@ -926,20 +944,19 @@ formal error and leaves the fitted amplitude unchanged.
 \label{sec:distances}
 
 We derive distances by comparing each measured apparent SBF magnitude
-with the absolute magnitude predicted by its filter calibration.
-The calibration for each target uses the other 13 galaxies, so its own
-TRGB distance serves as the comparison value. The resulting distances
-can then be compared with the published TRGB and HST measurements.
+with the absolute magnitude predicted by the color calibration in each filter.
+The calibration for each target uses the other 13 galaxies. The resulting distances
+can then be compared with the published JWST TRGB and HST SBF measurements.
 Tables~\ref{tab:distances} and \ref{tab:distance-moduli} list
 distances in Mpc and distance moduli in mag, respectively.
 
-We include the common 0.047-mag TRGB scale in the
-\citetalias{Chazov2026} and JWST distance errors. For HST we use
+We include the 0.047-mag TRGB systematic uncertainty in
+\citetalias{Chazov2026} and our JWST SBF distance errors. For HST we use
 the apparent SBF magnitudes and their errors from
 \citet{Jensen2025} in F110W and \citet{Jensen2015} in F160W.
 We reconstruct the F110W distance errors from the measurement,
 colour and slope errors, the 0.060-mag population scatter of
-\citet{Jensen2021} and the common 0.063-mag scale of
+\citet{Jensen2021} and the 0.063-mag systematic uncertainty of
 \citetalias{Jensen2025}. That scale includes the 0.016-mag error
 in transferring the JWST TRGB zero point to the HST F110W SBF
 calibration.
@@ -1025,10 +1042,13 @@ NGC~4697 & $30.324\pm0.055$ & $30.334\pm0.093$ & \ldots & $30.32\pm0.10$ & $30.2
 \section{Discussion}
 
 In all 14 galaxies the fluctuations are brighter in F150W than
-in F090W. We obtain more precise distances in F090W. The colour
-term accounts for most of the gain in precision. In F090W it
-reduces the fitted intrinsic scatter from 0.083 to 0.049 mag
-and the LOO RMS from 0.096 to 0.068 mag. In F150W the fitted
+in F090W. \AcceptedEdit{4}{Although the median fluctuation flux is
+approximately three times higher in F150W, the measurement uncertainties
+in both filters are small compared with the intrinsic calibration scatter.
+Both constant calibrations yield an LOO RMS of 0.096 mag. The improvement
+in F090W arises from the colour dependence of its absolute fluctuation
+magnitude, which reduces the fitted intrinsic scatter from 0.083 to
+0.049 mag. The LOO RMS falls from 0.096 to 0.068 mag.} In F150W the fitted
 scatter stays at 0.084 mag when we introduce a slope
 (Table~\ref{tab:models}). We therefore use the measured colour
 to predict $\Mbar_{090,0}$ and adopt a constant $\Mbar_{150,0}$
@@ -1037,27 +1057,25 @@ over the colour range of these 14 galaxies.
 \subsection{Stellar populations and the choice of filter}
 
 The median $\Mbar_{150,0}-\Mbar_{090,0}$ is $-1.24$ mag, with a
-range from $-1.49$ to $-1.12$ mag. The distance modulus cancels
-in this difference. This fluctuation colour compares the luminosity-weighted
-mean stellar fluxes in the two bands. Doubling a star's flux quadruples its
-contribution to the variance. A few luminous cool giants can
-therefore dominate the F150W signal
+range from $-1.49$ to $-1.12$ mag. A few luminous cool giants can
+dominate the F150W signal
 \citep{Jensen2003,Cervino2008}. In the five galaxies with HST
-F160W data the fluctuations brighten by a further 0.15--0.33 mag
+F160W data the fluctuations are brighter by an additional 0.15--0.33 mag
 from F150W to F160W.
 
 The weak dependence on colour in our combined F150W measurements
-has a precedent in the $K'$ observations of \citet{Jensen1998},
+has already been noticed in the $K'$ observations of \citet{Jensen1998},
 who found a nearly constant fluctuation magnitude over their
-sample's range in $V-I$. In the HST infrared bands
+sample's range in $V-I$. However, in the HST infrared bands
 \citet{Jensen2015} found a clear dependence on optical colour.
 We can test the choice of colour directly for the eight galaxies
 in common with \citetalias{Jensen2025}. Switching from
 F090W$-$F150W to $g-z$ leaves the F150W correlation weak and the
 F110W correlation strong (Fig.~\ref{fig:same8}). Within F150W
-the inner and outer slopes have opposite signs. Measurements in
-narrower radial intervals would help establish whether the two
-annuli sample a population gradient.
+the inner and outer slopes have opposite signs. \AcceptedEdit{5}{In future
+works, we plan to measure SBF magnitudes and integrated colours in
+narrower annuli to investigate how radial stellar population gradients
+affect the combined calibration.}
 
 Optical SBF distances from the HST Advanced Camera for Surveys
 resolve the depths of the Virgo and Fornax clusters through a
@@ -1071,12 +1089,21 @@ individual sources \citep{Carlsten2019,Kim2021}. We would first
 test the F090W relation on early-type galaxies within our measured
 colour interval, $0.51\lesssim C_0\lesssim0.65$ mag.
 
+\AcceptedEdit{6}{At the distance of Virgo, our median internal F090W
+uncertainty corresponds to 0.43 Mpc. This precision is sufficient to
+distinguish galaxies separated by a substantial fraction of the cluster
+depth. For example, we recover a distance difference of 2.4 Mpc between
+NGC~4621 and NGC~4374, compared with 2.09 Mpc from TRGB
+(Table~\ref{tab:distances}).}
+
 \subsection{What sets the precision of an SBF distance?}
 
 The original ground-based $I$-band survey reported a median
 distance modulus error of 0.22 mag for 300 galaxies
-\citep{Tonry2001}. With HST, \citet{Mei2007} obtained a mean
-random error of 0.07 mag for 84 galaxies in the Virgo field. In F110W,
+\citep{Tonry2001}. \AcceptedEdit{7}{Using HST/ACS F850LP fluctuation
+measurements calibrated with the F475W$-$F850LP colour,
+\citet{Mei2007} obtained a mean random distance modulus uncertainty
+of 0.07 mag for 84 galaxies in the Virgo field.} In F110W,
 \citet{Jensen2021} reported a median individual error of
 0.085 mag for 63 galaxies. We obtain median internal errors of
 0.058 mag in F090W and 0.091 mag in F150W. The LOO residuals
@@ -1122,10 +1149,13 @@ Each JWST prediction uses the other 13 galaxies in GO-3055.
 The eight-galaxy fits in Section~\ref{sec:same8} test the colour
 term separately. To establish which filter gives the most precise
 distances in a new sample, we need observations of the same
-independent targets in all three bands. For
-example, \citet{Habas2026} calibrated Euclid SBF on 15 galaxies
-in Fornax and applied the relation to separate fields in Perseus
-and around NGC~6744.
+independent targets in all three bands.
+\AcceptedEdit{8}{For their Euclid SBF calibration based on 15 galaxies
+in Fornax, \citet{Habas2026} reported a typical calibration scatter
+below 0.1 mag for massive galaxies and below 0.2 mag for their selected
+dwarf galaxies. Applying this calibration, they obtained distances of
+$69.5^{+4.6}_{-4.4}$ Mpc to Perseus and $9.6^{+0.5}_{-0.4}$ Mpc to
+the NGC~6744 system.}
 
 For the five F160W overlaps we obtain
 $\mu_{150}-\mu_{160}=-0.13\pm0.13$ mag with the joint covariance
@@ -1163,8 +1193,11 @@ and sky level. Replacing winsorisation with masking
 makes the fluctuations fainter by a median of 0.054 mag in F090W
 and 0.037 mag in F150W. The median measurement errors, including
 foreground extinction, are 0.021 and 0.017 mag, respectively. Masking changes both
-the image and the window in $E(k)$. A common shift of the
-apparent magnitudes also shifts the calibration zero point.
+the image and the window in $E(k)$. \AcceptedEdit{9}{After recalibrating
+each reduction separately, the median absolute changes in the LOO
+distance moduli are only 0.010 mag in F090W and 0.014 mag in F150W.
+Much of the systematic shift in apparent fluctuation magnitudes is
+absorbed by the fitted calibration.}
 The important quantity for distances is how that shift varies
 from galaxy to galaxy and with observing conditions.
 
@@ -1217,18 +1250,32 @@ At fixed recession velocity, increasing a distance modulus by
 0.01 mag lowers $H_0$ by 0.46 per cent.
 The common 0.047-mag TRGB zero point therefore contributes
 2.2 per cent to the uncertainty in $H_0$ at any sample size.
-This term also matters when comparing distance indicators.
-The optical and infrared TRGB calibrations in NGC~4258 share
-the same maser distance \citep{Reid2019,Jang2021,Anand2024}.
-A comparison with Cepheids tied to the same anchor tests relative
-distances \citep{Li2024}. The eclipsing-binary scale in the
-Magellanic Clouds offers a separate geometric check
-\citep{Pietrzynski2019,Hoyt2023}.
 
-We estimate the statistical gain for a sample of 25 galaxies
+\AcceptedEdit{10}{The greater luminosity of near-infrared fluctuations
+may become particularly important at larger distances. At the reference
+colour $C_0=0.572$, our calibrations predict apparent SBF magnitudes of
+31.59 and 30.33 mag at 50 Mpc, and 33.10 and 31.83 mag at 100 Mpc,
+in F090W and F150W, respectively, considering only the geometrical
+dilution of the fluctuation flux.
+
+At a fixed limiting apparent fluctuation magnitude, the difference
+between the two calibrations corresponds to a factor of 1.79 in distance.
+The relative advantage of F090W at the distances sampled by GO-3055 may
+therefore decrease as measurement uncertainties become increasingly
+important. F150W may provide more precise distances in the regime of
+low signal-to-noise ratios.
+
+The JWST SBF Coma Cluster Survey
+(\hypersetup{urlcolor=red}\href{https://www.stsci.edu/jwst-program-info/download/jwst/pdf/5989/}{GO-5989})
+provides an opportunity to test the transfer of the F150W calibration
+to substantially larger distances. The dependence of the achievable
+precision on distance, exposure time and galaxy surface brightness
+remains an important subject for future work.}
+
+\DeletedEdit{11}{We estimate the statistical gain for a sample of 25 galaxies
 in the Hubble flow. Holding the calibration coefficients fixed,
 we add the target and intrinsic variances in
-equation~\eqref{eq:internal-errors}. The median standard deviation
+equation~\mbox{\eqref{eq:internal-errors}}. The median standard deviation
 is 0.052 mag in F090W and 0.087 mag in F150W. For 25 independent
 distances of this precision, a fit to the Hubble diagram reduces
 the random distance error in the intercept by a factor of five.
@@ -1237,9 +1284,22 @@ We expect this term to contribute 0.48 per cent in F090W and
 assumes comparable image quality and stellar populations.
 Uncertainties in the fitted coefficients, the TRGB zero point
 and peculiar velocities enter separately. In F090W the scale
-error alone would be over four times the random distance term.
-We could test this scale by calibrating SBF with TRGB distances
-anchored to the Magellanic Clouds.
+error alone would be over four times the random distance term.}
+
+\AcceptedEdit{12}{In future work, we could compare our F090W TRGB
+distance scale with two optical TRGB calibrations for the same galaxies.
+We would place the $I$-band photometry on a common system and calibrate
+the tip using the maser distance to NGC~4258 \citep{Jang2021} and, in a
+separate fit, the distance to the Large Magellanic Cloud from eclipsing
+binaries \citep{Pietrzynski2019,Hoyt2023}. Comparing the two optical
+solutions at fixed colour correction would isolate the effect of the
+geometric anchor. Comparing the optical and F090W distances on the
+NGC~4258 scale would test for a passband-dependent offset.
+We would then refit the F090W and F150W SBF zero points on each scale
+and apply the resulting relations to a separate sample of early-type
+SN~Ia hosts. We could compare the resulting standardised SN~Ia absolute
+magnitudes with those inferred from Cepheid distances \citep{Riess2022},
+accounting for the covariance introduced by shared geometric anchors.}
 
 \subsection{Peculiar velocities and Cosmicflows}
 
@@ -1253,22 +1313,46 @@ galaxies supply Tully--Fisher distances \citep{Kourkchi2022}.
 The Cosmicflows catalogues link such measurements through
 galaxies and groups in common \citep{Tully2016,Tully2023}.
 Cosmicflows-4 combines distances for 55\,877 galaxies in 38\,065
-groups. The grouped distances enter reconstructions of the
+groups. The grouped distances enable reconstructions of the
 large-scale velocity field \citep{Hoffman2024}.
 
-In the nearby Universe a distance error $\sigma_D$ contributes
-approximately $H_0\sigma_D$ to the radial peculiar velocity error.
-At 50 Mpc, for a fiducial $H_0=70$ km\,s$^{-1}$\,Mpc$^{-1}$,
-we predict contributions of 94 km\,s$^{-1}$ in F090W and
-147 km\,s$^{-1}$ in F150W if the median internal errors of GO-3055
-apply at that distance. These estimates include uncertainty in
-the fitted calibration coefficients.
-We propose testing this prediction in groups with both SBF
-and Tully--Fisher distances. For Cosmicflows we would supply
-the individual moduli and the covariance of the fitted calibration
-and its zero point. The reconstruction could then propagate the
-scale uncertainty across groups, and distances from other
-indicators could test for a common offset.
+\AcceptedEdit{13}{Redshift-independent distances allow us to separate
+the contribution of the cosmic expansion to a galaxy's observed recession
+velocity from its radial peculiar motion. In the nearby Universe, the
+radial peculiar velocity can be approximated as $v_{\rm pec}=cz-H_0D$.
+The contribution of the distance uncertainty to the peculiar velocity
+uncertainty is therefore $\sigma_{v,D}\simeq H_0\sigma_D$.
+
+Adopting a fiducial $H_0=70$ km\,s$^{-1}$\,Mpc$^{-1}$, we obtain median
+contributions of 31 and 49 km\,s$^{-1}$ from the internal distance
+uncertainties of the 14 GO-3055 galaxies in F090W and F150W, respectively.
+Including the common TRGB scale uncertainty increases these values to
+40 and 55 km\,s$^{-1}$.}
+
+\AcceptedEdit{14.1}{The precision achieved in GO-3055 makes JWST SBF
+distances particularly useful for testing the consistency of distance
+indicators included in Cosmicflows. Groups containing both early-type
+galaxies with SBF measurements and spiral galaxies with Tully--Fisher
+distances provide an opportunity to compare the two distance scales and
+investigate systematic offsets associated with galaxy morphology and
+stellar population.
+
+Such comparisons could also improve group distance estimates, provided
+that the physical depth of each group and the covariance of the individual
+distance measurements are taken into account.}
+
+\AcceptedEdit{14.2}{A further application would be to search the HST archive
+for galaxies with existing TRGB distances and imaging suitable for SBF
+measurements. Archival ACS/WFC observations in F814W, for which empirical
+SBF calibrations are already available \citep{Blakeslee2010}, provide a
+natural starting point. Fields covering both resolved halo populations
+and regions of sufficiently high surface brightness would allow us to
+compare the two distance indicators within individual galaxies.
+
+Extending this approach to a larger sample would help quantify
+population-dependent differences between the two methods and establish
+the precision achievable by combining TRGB and SBF measurements with
+a common error model.}
 
 \section{Conclusions}
 
